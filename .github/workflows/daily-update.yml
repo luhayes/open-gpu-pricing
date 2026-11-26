@@ -1,0 +1,41 @@
+name: Daily GPU pricing
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-gpu-pricing
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm test
+      - id: update
+        run: npm run update
+      - name: Commit updated data
+        shell: bash
+        env:
+          SNAPSHOT_DATE: ${{ steps.update.outputs.snapshot_date }}
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md data/latest-daily-min.json data/latest-daily-min.csv data/history/daily-min-history.csv
+          git commit -m "chore(data): update daily GPU pricing snapshot (${SNAPSHOT_DATE})"
+          git push origin HEAD:main

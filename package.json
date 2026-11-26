@@ -1,0 +1,12 @@
+{
+  "name": "open-gpu-pricing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "update": "node scripts/update_dataset.mjs",
+    "test": "node --test scripts/update_dataset.test.mjs"
+  }
+}
