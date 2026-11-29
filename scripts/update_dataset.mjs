@@ -1,6 +1,8 @@
 import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { renderGpuTrends } from './gpu_trends.mjs';
+import { renderProviderTable } from './provider_reference.mjs';
 
 const origin = 'https://picksignals.ai';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -8,6 +10,7 @@ const columns = ['date', 'gpu', 'provider', 'min_usd_hr'];
 const historyFile = 'data/history/daily-min-history.csv';
 const latestCsv = 'data/latest-daily-min.csv';
 const latestJson = 'data/latest-daily-min.json';
+const trendChart = 'charts/gpu-trends.svg';
 
 function requireValue(condition, message) {
   if (!condition) throw new Error(message);
@@ -168,10 +171,14 @@ export function updateReadmeMarkers(readme, summary) {
   }
   const stamp = '<!-- LAST_UPDATED -->';
   const stampIndex = markerLine(stamp, true);
-  const sections = [
+  const tables = [
     { name: 'GPU_TABLE', table: renderGpuTable(summary.gpu_summary) },
     { name: 'MODEL_TABLE', table: renderModelTable(summary.model_guides) },
-  ].map(({ name, table }) => ({
+  ];
+  if (lines.includes('<!-- START:PROVIDER_TABLE -->') || lines.includes('<!-- END:PROVIDER_TABLE -->')) {
+    tables.push({ name: 'PROVIDER_TABLE', table: renderProviderTable(summary.provider_min_rows) });
+  }
+  const sections = tables.map(({ name, table }) => ({
     start: markerLine(`<!-- START:${name} -->`),
     end: markerLine(`<!-- END:${name} -->`),
     table,
@@ -192,11 +199,18 @@ async function publish(directory, summary) {
   const stage = join(directory, '.dataset-update.tmp');
   await mkdir(stage);
   try {
-    const paths = [historyFile, latestCsv, latestJson, 'README.md'];
-    const original = new Map(await Promise.all(paths.map(async path => [path, await readFile(join(directory, path), 'utf8')])));
+    const paths = [historyFile, latestCsv, latestJson, 'README.md', trendChart];
+    const original = new Map(await Promise.all(paths.map(async path => {
+      try {
+        return [path, await readFile(join(directory, path), 'utf8')];
+      } catch (error) {
+        if (path === trendChart && error.code === 'ENOENT') return [path, null];
+        throw error;
+      }
+    })));
     const daily = mergeHistoryRows([], summary.provider_min_rows);
     const history = mergeHistoryRows(parseHistory(original.get(historyFile)), daily);
-    const next = new Map([[historyFile, asCsv(history)]]);
+    const next = new Map([[historyFile, asCsv(history)], [trendChart, renderGpuTrends(history)]]);
     // A replay of an older edition may correct history without rolling back the latest files.
     if (history.at(-1).date === summary.snapshot_date) {
       next.set(latestCsv, asCsv(daily));
@@ -206,8 +220,9 @@ async function publish(directory, summary) {
     const changed = [...next.keys()].filter(path => original.get(path) !== next.get(path));
     for (const path of changed) {
       await writeFile(join(stage, basename(path)), next.get(path));
-      await writeFile(join(stage, basename(path) + '.prior'), original.get(path));
+      if (original.get(path) !== null) await writeFile(join(stage, basename(path) + '.prior'), original.get(path));
     }
+    if (changed.includes(trendChart)) await mkdir(join(directory, 'charts'), { recursive: true });
     const installed = [];
     try {
       for (const path of changed) {
@@ -216,7 +231,8 @@ async function publish(directory, summary) {
       }
     } catch (error) {
       for (const path of installed.reverse()) {
-        await rename(join(stage, basename(path) + '.prior'), join(directory, path));
+        if (original.get(path) === null) await rm(join(directory, path));
+        else await rename(join(stage, basename(path) + '.prior'), join(directory, path));
       }
       throw error;
     }

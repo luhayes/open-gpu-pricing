@@ -4,6 +4,12 @@
 
 <!-- LAST_UPDATED --> Latest UTC snapshot: 2026-11-27
 
+## GPU price trends
+
+![Daily minimum USD per GPU-hour for H100, A100 80GB and RTX 4090](charts/gpu-trends.svg)
+
+Each point is the lowest price across reporting providers for that GPU and UTC day. The window covers up to 30 calendar days through the latest archived date. Gaps mark days without an observation. [Download the historical CSV](data/history/daily-min-history.csv)
+
 ## Daily GPU prices
 
 Each row gives the lowest observed USD price for one GPU-hour during the snapshot day. VRAM is per GPU. The provider link describes the platform, and **Live Offers** opens the current listings for that GPU.
@@ -20,6 +26,24 @@ Each row gives the lowest observed USD price for one GPU-hour during the snapsho
 | H200 | 141 GB | $1.825 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
 | B200 | 192 GB | $4.41 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/b200#rental-offers) |
 <!-- END:GPU_TABLE -->
+
+## GPU cloud provider reference
+
+The GPU column shows which of [H100](https://picksignals.ai/gpu/h100), [H200](https://picksignals.ai/gpu/h200), [B200](https://picksignals.ai/gpu/b200) and [RTX 5090](https://picksignals.ai/gpu/rtx-5090) had a price in the latest snapshot. A dash means none of those four had a qualifying quote. Spot terms describe each platform. The CSV combines the rental types tracked for each provider into one daily low. [Pricing methodology](https://picksignals.ai/methodology)
+
+<!-- START:PROVIDER_TABLE -->
+| Provider | Billing | Spot support and coverage | Example workload | Selected GPUs quoted | Compare with |
+| --- | --- | --- | --- | --- | --- |
+| [Vast.ai](https://picksignals.ai/providers/vast-ai) | Host-set on-demand rates | [Interruptible bids](https://vast.ai/article/Rental-Types), on-demand sampled | Batch inference on independent hosts | H100, H200, B200, RTX 5090 | [RunPod](https://picksignals.ai/compare/runpod-vs-vast-ai) |
+| [RunPod](https://picksignals.ai/providers/runpod) | Community or Secure Cloud Pods | Check the selected Pod tier. [On-demand rates](https://docs.runpod.io/pods/pricing) sampled. | Containerized inference and notebooks | H100, H200, B200, RTX 5090 | [Vast.ai](https://picksignals.ai/compare/runpod-vs-vast-ai) |
+| [Novita AI](https://picksignals.ai/providers/novita) | GPU instances, storage billed separately | [Spot instances](https://blogs.novita.ai/novita-ai-spot-instances/), on-demand sampled | Deploy an inference service on a GPU instance | — | [RunPod](https://picksignals.ai/compare/runpod-vs-novita) |
+| [Spheron](https://picksignals.ai/providers/spheron) | Dedicated, Spot and Cluster instances | [Spot by configuration](https://www.spheron.network/features/on-demand-instances/) | Compare regions across underlying clouds | H100, H200, B200 | [RunPod](https://picksignals.ai/compare/runpod-vs-spheron) |
+| [Verda](https://picksignals.ai/providers/verda) | On-demand and Spot VMs, storage extra | [Spot VMs](https://docs.verda.com/instances/create-an-instance/) | Training with checkpoints on Spot VMs | — | [RunPod](https://picksignals.ai/compare/runpod-vs-verda) |
+| [Lium](https://picksignals.ai/providers/lium) | Secure or Spot GPU pods | [Spot on participating nodes](https://lium.io/pricing) | Resumable jobs on independent nodes | H100, H200, B200, RTX 5090 | [Vast.ai](https://picksignals.ai/compare/vast-ai-vs-lium) |
+| [Thunder Compute](https://picksignals.ai/providers/thunder) | GPU instances with base CPU and disk | [Non-preemptible instances](https://www.thundercompute.com/pricing) | Long-running training sessions | H100 | [RunPod](https://picksignals.ai/compare/runpod-vs-thunder) |
+| [Clore.ai](https://picksignals.ai/providers/clore) | USD-Blockchain host-day rate divided by 24, fees extra | [Spot orders](https://docs.clore.ai/help/faq), on-demand sampled | Price-sensitive jobs on consumer GPUs | H100, RTX 5090 | [Vast.ai](https://picksignals.ai/compare/vast-ai-vs-clore) |
+| [Shadeform](https://picksignals.ai/providers/shadeform) | Whole-instance rates through one reseller | [Varies by cloud and region](https://docs.shadeform.ai/api-reference/instances/instances-types), on-demand sampled | Compare multi-cloud training capacity | H100, H200, B200 | [RunPod](https://picksignals.ai/compare/runpod-vs-shadeform) |
+<!-- END:PROVIDER_TABLE -->
 
 ## AI model guides
 
@@ -58,11 +82,21 @@ Each estimate is the hourly price of the cheapest **whole instance** that met th
 | --- | --- |
 | [Latest JSON](data/latest-daily-min.json) | Public daily GPU minima, provider breakdown and model guide estimates. |
 | [Latest CSV](data/latest-daily-min.csv) | One row per GPU and provider for the latest published UTC day. |
-| [Historical CSV](data/history/daily-min-history.csv) | All collected dates with columns `date,gpu,provider,min_usd_hr». |
+| [Historical CSV](data/history/daily-min-history.csv) | All collected dates with columns `date,gpu,provider,min_usd_hr`. |
 
-GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily-summary.json) daily at 03:00 UTC. A successful update adds rows for a new date. A corrected price replaces the row with the same date, GPU and provider. An unavailable or invalid summary leaves the previous files in place. Before the first edition, the JSON contains `null» and the CSVs contain only their headers.
+GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily-summary.json) daily at 03:00 UTC. A successful update adds rows for a new date. A corrected price replaces the row with the same date, GPU and provider. An unavailable or invalid summary leaves the previous files in place.
 
 ## Usage
+
+Two standalone Python 3 examples read the published files from GitHub Raw. From a checkout, run either command.
+
+```sh
+python3 examples/cheapest_by_vram.py --vram 48
+python3 examples/training_cost.py --gpu H100 --hours 100
+```
+
+- [Find the three cheapest qualifying models](examples/cheapest_by_vram.py). `--vram` is a minimum in GB **per GPU**. Each result uses the provider and price recorded for the model's daily low. The script joins the CSV to the same edition's JSON, which supplies VRAM for that configuration.
+- [Estimate training cost by provider](examples/training_cost.py). The example multiplies the selected GPU's daily rate by the requested hours for **one GPU**. A missing rate displays as `No daily quote`. Storage, network traffic, fees and changes in availability can affect the actual bill.
 
 Read the historical CSV with pandas:
 
@@ -80,7 +114,7 @@ curl -fL --retry 2 \
   -o daily-min-history.csv
 ```
 
-To run the updater locally, use Node.js 22 or later. Run `npm test» to check the updater and `npm run update» to fetch the latest edition. Both commands use only Node.js built-ins. Set `SUMMARY_URL» to test against another endpoint serving the same public schema.
+To run the updater locally, use Node.js 22 or later. Run `npm test` to check the updater and `npm run update` to fetch the latest edition. Both commands use only Node.js built-ins. Set `SUMMARY_URL` to test against another endpoint serving the same public schema.
 
 ## Citation & license
 
@@ -88,4 +122,4 @@ Credit [PickSignals.ai](https://picksignals.ai) when reusing the data, link to [
 
 Suggested citation: **PickSignals.ai, Open Cloud GPU Pricing Dataset, UTC snapshot YYYY-MM-DD.** [Source](https://picksignals.ai) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The update scripts and workflow are available under the MIT License. [License terms](LICENSE)
+The data, generated pricing tables and trend chart use CC BY 4.0. The scripts, examples and workflow use the MIT License. [License terms](LICENSE)

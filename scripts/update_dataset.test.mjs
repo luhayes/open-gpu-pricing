@@ -6,12 +6,15 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { formatCsvRow, mergeHistoryRows, renderGpuTable, renderModelTable, updateDataset, updateReadmeMarkers, validatePayload } from './update_dataset.mjs';
+import { renderGpuTrends } from './gpu_trends.mjs';
+import { renderProviderTable } from './provider_reference.mjs';
 
 const run = promisify(execFile);
 const header = 'date,gpu,provider,min_usd_hr\r\n';
 const historyPath = 'data/history/daily-min-history.csv';
 const latestCsv = 'data/latest-daily-min.csv';
 const latestJson = 'data/latest-daily-min.json';
+const chart = 'charts/gpu-trends.svg';
 const readme = [
   '# Test directory', '<!-- LAST_UPDATED --> pending', '',
   '<!-- START:GPU_TABLE -->', 'old GPU table', '<!-- END:GPU_TABLE -->',
@@ -45,7 +48,10 @@ async function workspace(t) {
   return dir;
 }
 
-const contents = dir => Promise.all(files.map(path => readFile(join(dir, path), 'utf8')));
+const contents = dir => Promise.all([...files, chart].map(path => readFile(join(dir, path), 'utf8').catch(error => {
+  if (path === chart && error.code === 'ENOENT') return null;
+  throw error;
+})));
 
 test('CSV escapes commas, double quotes and embedded CR/LF', () => {
   assert.equal(formatCsvRow(['simple', 'Cloud, Inc.', 'a"b', 'a\r\nb', 0.125, '']), 'simple,"Cloud, Inc.","a""b","a\r\nb",0.125,');
@@ -95,6 +101,55 @@ test('README rejects missing, duplicate, reversed and nested markers', () => {
   assert.throws(() => updateReadmeMarkers(nested, sample()), /marker/i);
 });
 
+test('the provider reference lists nine platforms and only GPUs quoted by each in this edition', () => {
+  const rows = [{ provider: 'Novita', gpu: 'H100' }, { provider: 'Novita', gpu: 'RTX 4090' },
+    { provider: 'Clore.ai', gpu: 'RTX 5090' }];
+  const table = renderProviderTable(rows);
+  const platforms = table.split('\n').slice(2);
+  assert.equal(platforms.length, 9);
+  assert.ok(platforms.every(line => line.includes('https://picksignals.ai/providers/') && line.includes('/compare/')));
+  assert.match(platforms.find(line => line.includes('[Novita AI]')), / \| H100 \| /);
+  assert.match(platforms.find(line => line.includes('[Clore.ai]')), / \| RTX 5090 \| /);
+  assert.match(platforms.find(line => line.includes('[Verda]')), / \| — \| /);
+  const template = readme + '<!-- START:PROVIDER_TABLE -->\nstale table\n<!-- END:PROVIDER_TABLE -->\n';
+  const edition = { ...sample(), provider_min_rows: rows };
+  const updated = updateReadmeMarkers(template, edition);
+  assert.ok(updated.includes(table));
+  assert.ok(!updated.includes('stale table'));
+  assert.equal(updateReadmeMarkers(updated, edition), updated);
+  assert.throws(() => updateReadmeMarkers(template.replace('<!-- END:PROVIDER_TABLE -->', ''), edition), /marker/);
+});
+
+test('chart uses per-day minima in the last 30 UTC calendar dates and breaks lines across missing data', () => {
+  const row = (date, gpu, min_usd_hr) => ({ date, gpu, min_usd_hr });
+  const history = [
+    row('2026-01-02', 'H100', 50), row('2026-01-03', 'H100', 2.5), row('2026-01-03', 'H100', 1.5),
+    row('2026-01-04', 'H100', 2), row('2026-01-06', 'H100', 1.75), row('2026-02-01', 'RTX 4090', 0.35),
+    row('2026-02-01', 'A100 80GB', 0.75), row('2026-02-01', 'A100 40GB', 0.25),
+  ];
+  const svg = renderGpuTrends(history);
+  const h100 = svg.match(/<g data-gpu="H100">([\s\S]*?)<\/g>/)[1];
+  assert.equal((h100.match(/<circle /g) ?? []).length, 3);
+  assert.equal(h100.match(/<path d="([^"]+)"/)[1].replace(/[^ML]/g, ''), 'MLM');
+  assert.match(h100, /2026-01-03 · H100 · \$1\.50\/GPU-hour/);
+  assert.doesNotMatch(svg, /2026-01-02|\$2\.50\/GPU-hour|A100 40GB|NaN|Infinity/);
+  assert.ok(svg.includes('2026-01-03 – 2026-02-01 UTC'));
+  assert.equal(renderGpuTrends(history.toReversed()), svg);
+});
+
+test('chart renders empty, untracked and single-day history without inventing a trend', () => {
+  assert.match(renderGpuTrends([]), /Awaiting the first daily prices/);
+  const only = { date: '2026-01-01', gpu: 'H100', min_usd_hr: 1 };
+  assert.match(renderGpuTrends([{ ...only, gpu: 'B200' }]), /No observations/);
+  const single = renderGpuTrends([only]);
+  assert.equal((single.match(/<circle /g) ?? []).length, 1);
+  assert.match(single, /<path d="M[\d. ]+"/);
+  assert.doesNotMatch(single, /NaN|Infinity/);
+  for (const price of [Number.MIN_VALUE, Number.MAX_VALUE]) {
+    assert.doesNotMatch(renderGpuTrends([{ ...only, min_usd_hr: price }]), /NaN|Infinity/);
+  }
+});
+
 test('validator rejects malformed dates, empty required arrays, invalid prices and unexpected URLs', () => {
   assert.throws(() => validatePayload(null), /snapshot_date/);
   for (const [key, value] of [['snapshot_date', '2026-02-30'], ['snapshot_date', '2026-2-3'],
@@ -124,7 +179,7 @@ test('validator publishes only the public schema and allows an empty model table
   assert.deepEqual(validatePayload({ ...sample(), model_guides: [] }).model_guides, []);
 });
 
-test('a valid update publishes all four files, corrects prices and preserves older history', async t => {
+test('a valid update publishes all five files and regenerates the chart on a historical correction', async t => {
   const directory = await workspace(t);
   function update(day, price) {
     const snapshot = sample(day, price);
@@ -132,7 +187,7 @@ test('a valid update publishes all four files, corrects prices and preserves old
     snapshot.gpu_summary[0].cheapest_provider = snapshot.provider_min_rows[0].provider;
     return updateDataset({ directory, url: dataUrl(snapshot) });
   }
-  assert.equal((await update('2026-01-10', 1.25)).filesChanged, 4);
+  assert.equal((await update('2026-01-10', 1.25)).filesChanged, 5);
   const first = await contents(directory);
   assert.ok(first[0].includes('2026-01-10'));
   assert.ok(first[1].startsWith('{\n  "schema_version"'));
@@ -146,10 +201,12 @@ test('a valid update publishes all four files, corrects prices and preserves old
   const latest = await contents(directory);
   assert.equal(JSON.parse(latest[1]).gpu_summary[0].cheapest_usd_hr, 1.5);
   assert.equal(latest[3], first[3] + latest[2].slice(header.length));
-  assert.equal((await update('2026-01-10', 1)).filesChanged, 1);
+  assert.equal((await update('2026-01-10', 1)).filesChanged, 2);
   const corrected = await contents(directory);
   assert.deepEqual(corrected.slice(0, 3), latest.slice(0, 3));
   assert.equal(corrected[3], latest[3].replace('1.25\r\n', '1\r\n'));
+  assert.ok(corrected[4].includes('2026-01-10 · A100 80GB · $1.00/GPU-hour'));
+  assert.ok(!corrected[4].includes('$1.25/GPU-hour'));
 });
 
 test('HTTP errors, invalid JSON and invalid summaries preserve every existing file', async t => {
@@ -181,7 +238,9 @@ test('damaged README or history fails the update before any file is replaced', a
 test('CLI accepts SUMMARY_URL, emits the UTC edition for Actions and exits 1 on validation failure', async t => {
   const directory = await workspace(t);
   await mkdir(join(directory, 'scripts'));
-  await copyFile(new URL('./update_dataset.mjs', import.meta.url), join(directory, 'scripts/update_dataset.mjs'));
+  for (const file of ['update_dataset.mjs', 'gpu_trends.mjs', 'provider_reference.mjs']) {
+    await copyFile(new URL('./' + file, import.meta.url), join(directory, 'scripts', file));
+  }
   const output = join(directory, 'actions-output');
   const invoke = payload => run(process.execPath, ['scripts/update_dataset.mjs'], {
     cwd: directory, env: { ...process.env, SUMMARY_URL: dataUrl(payload), GITHUB_OUTPUT: output },
