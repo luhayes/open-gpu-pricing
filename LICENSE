@@ -1,6 +1,6 @@
-Data and generated pricing tables — CC BY 4.0
+Data, generated pricing tables and chart — CC BY 4.0
 
-The files in data/ and the pricing tables generated from those files are
+The files in data/, the generated pricing tables and charts/gpu-trends.svg are
 licensed under the Creative Commons Attribution 4.0 International license.
 Credit PickSignals.ai (https://picksignals.ai), give a link to the license,
 and indicate if you made changes.
@@ -8,7 +8,7 @@ and indicate if you made changes.
 License: https://creativecommons.org/licenses/by/4.0/
 Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Scripts and workflow — MIT License
+Scripts, examples and workflow — MIT License
 
 Copyright (c) 2026 PickSignals.ai
 

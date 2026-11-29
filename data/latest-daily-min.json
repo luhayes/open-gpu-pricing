@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "source": "https://picksignals.ai",
   "license": "CC-BY-4.0",
-  "snapshot_date": "2026-11-27",
+  "snapshot_date": "2026-11-28",
   "gpu_summary": [
     {
       "gpu": "RTX 3090",
       "vram_gb": 24,
-      "cheapest_usd_hr": 0.09,
+      "cheapest_usd_hr": 0.0875,
       "cheapest_provider": "Clore.ai",
       "cheapest_provider_url": "https://picksignals.ai/providers/clore",
       "providers_tracked": 4
@@ -15,7 +15,7 @@
     {
       "gpu": "RTX 4090",
       "vram_gb": 24,
-      "cheapest_usd_hr": 0.208333,
+      "cheapest_usd_hr": 0.004167,
       "cheapest_provider": "Clore.ai",
       "cheapest_provider_url": "https://picksignals.ai/providers/clore",
       "providers_tracked": 6
@@ -23,31 +23,31 @@
     {
       "gpu": "RTX 5090",
       "vram_gb": 32,
-      "cheapest_usd_hr": 0.325,
+      "cheapest_usd_hr": 0.314167,
       "cheapest_provider": "Clore.ai",
       "cheapest_provider_url": "https://picksignals.ai/providers/clore",
       "providers_tracked": 4
     },
     {
       "gpu": "L40S",
-      "vram_gb": 48,
+      "vram_gb": 45,
       "cheapest_usd_hr": 0.38,
       "cheapest_provider": "Lium",
       "cheapest_provider_url": "https://picksignals.ai/providers/lium",
-      "providers_tracked": 5
+      "providers_tracked": 6
     },
     {
       "gpu": "A100 80GB",
       "vram_gb": 80,
-      "cheapest_usd_hr": 0.5211,
-      "cheapest_provider": "Vast.ai",
-      "cheapest_provider_url": "https://picksignals.ai/providers/vast-ai",
+      "cheapest_usd_hr": 0.004167,
+      "cheapest_provider": "Clore.ai",
+      "cheapest_provider_url": "https://picksignals.ai/providers/clore",
       "providers_tracked": 7
     },
     {
       "gpu": "H100",
       "vram_gb": 80,
-      "cheapest_usd_hr": 0.5,
+      "cheapest_usd_hr": 0.4125,
       "cheapest_provider": "Clore.ai",
       "cheapest_provider_url": "https://picksignals.ai/providers/clore",
       "providers_tracked": 7
@@ -55,7 +55,7 @@
     {
       "gpu": "H200",
       "vram_gb": 141,
-      "cheapest_usd_hr": 1.825,
+      "cheapest_usd_hr": 1.826,
       "cheapest_provider": "Lium",
       "cheapest_provider_url": "https://picksignals.ai/providers/lium",
       "providers_tracked": 5
@@ -63,270 +63,270 @@
     {
       "gpu": "B200",
       "vram_gb": 192,
-      "cheapest_usd_hr": 4.41,
+      "cheapest_usd_hr": 3.5,
       "cheapest_provider": "Lium",
       "cheapest_provider_url": "https://picksignals.ai/providers/lium",
-      "providers_tracked": 5
+      "providers_tracked": 4
     }
   ],
   "provider_min_rows": [
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 3090",
       "provider": "Vast.ai",
-      "min_usd_hr": 0.12055
+      "min_usd_hr": 0.1193
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 3090",
       "provider": "RunPod",
       "min_usd_hr": 0.22
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 3090",
       "provider": "Lium",
       "min_usd_hr": 0.15
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 3090",
       "provider": "Clore.ai",
-      "min_usd_hr": 0.09
+      "min_usd_hr": 0.0875
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 4090",
       "provider": "Vast.ai",
-      "min_usd_hr": 0.33805
+      "min_usd_hr": 0.2692
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 4090",
       "provider": "RunPod",
       "min_usd_hr": 0.34
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 4090",
       "provider": "Lium",
       "min_usd_hr": 0.3
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 4090",
       "provider": "Novita",
       "min_usd_hr": 0.33
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 4090",
       "provider": "Shadeform",
-      "min_usd_hr": 0.6
+      "min_usd_hr": 0.49
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 4090",
       "provider": "Clore.ai",
-      "min_usd_hr": 0.208333
+      "min_usd_hr": 0.004167
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 5090",
       "provider": "Vast.ai",
       "min_usd_hr": 0.3941
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 5090",
       "provider": "RunPod",
       "min_usd_hr": 0.69
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 5090",
       "provider": "Lium",
       "min_usd_hr": 0.4
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "RTX 5090",
       "provider": "Clore.ai",
-      "min_usd_hr": 0.325
+      "min_usd_hr": 0.314167
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "L40S",
       "provider": "Vast.ai",
-      "min_usd_hr": 0.4289
+      "min_usd_hr": 0.4296
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "L40S",
       "provider": "RunPod",
       "min_usd_hr": 0.79
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "L40S",
       "provider": "Lium",
       "min_usd_hr": 0.38
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "L40S",
       "provider": "Spheron",
       "min_usd_hr": 1.053
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "L40S",
       "provider": "Shadeform",
       "min_usd_hr": 0.98
     },
     {
-      "date": "2026-11-27",
-      "gpu": "A100 80GB",
-      "provider": "Vast.ai",
-      "min_usd_hr": 0.5211
+      "date": "2026-11-28",
+      "gpu": "L40S",
+      "provider": "Clore.ai",
+      "min_usd_hr": 0.833333
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
+      "gpu": "A100 80GB",
+      "provider": "Vast.ai",
+      "min_usd_hr": 0.5222
+    },
+    {
+      "date": "2026-11-28",
       "gpu": "A100 80GB",
       "provider": "RunPod",
       "min_usd_hr": 1.19
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "A100 80GB",
       "provider": "Lium",
       "min_usd_hr": 0.8
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "A100 80GB",
       "provider": "Spheron",
-      "min_usd_hr": 1.188925
+      "min_usd_hr": 1.18985
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "A100 80GB",
       "provider": "Shadeform",
       "min_usd_hr": 1.35
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "A100 80GB",
       "provider": "Clore.ai",
-      "min_usd_hr": 0.625
+      "min_usd_hr": 0.004167
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "A100 80GB",
       "provider": "Thunder Compute",
       "min_usd_hr": 1.09
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "Vast.ai",
-      "min_usd_hr": 1.7339
+      "min_usd_hr": 1.7878
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "RunPod",
       "min_usd_hr": 2.59
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "Lium",
-      "min_usd_hr": 1.1
+      "min_usd_hr": 1.39
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "Spheron",
       "min_usd_hr": 2.200925
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "Shadeform",
       "min_usd_hr": 1.99
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "Clore.ai",
-      "min_usd_hr": 0.5
+      "min_usd_hr": 0.4125
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H100",
       "provider": "Thunder Compute",
       "min_usd_hr": 3.2
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H200",
       "provider": "Vast.ai",
-      "min_usd_hr": 3.5599
+      "min_usd_hr": 2.239
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H200",
       "provider": "RunPod",
       "min_usd_hr": 3.59
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H200",
       "provider": "Lium",
-      "min_usd_hr": 1.825
+      "min_usd_hr": 1.826
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H200",
       "provider": "Spheron",
       "min_usd_hr": 3.320789125
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "H200",
       "provider": "Shadeform",
       "min_usd_hr": 4.35
     },
     {
-      "date": "2026-11-27",
-      "gpu": "B200",
-      "provider": "Vast.ai",
-      "min_usd_hr": 6.2521
-    },
-    {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "B200",
       "provider": "RunPod",
       "min_usd_hr": 8.99
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "B200",
       "provider": "Lium",
-      "min_usd_hr": 4.41
+      "min_usd_hr": 3.5
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "B200",
       "provider": "Spheron",
       "min_usd_hr": 5.224964125
     },
     {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "gpu": "B200",
       "provider": "Shadeform",
-      "min_usd_hr": 6.99
+      "min_usd_hr": 9.90625
     }
   ],
   "model_guides": [
@@ -334,8 +334,8 @@
       "slug": "deepseek-r1-70b",
       "name": "DeepSeek-R1-Distill-Llama-70B",
       "min_vram_gb": 55,
-      "recommended_gpu": "P104100",
-      "cheapest_usd_hr": 0.131481,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/deepseek-r1-70b"
     },
     {
@@ -343,7 +343,7 @@
       "name": "DeepSeek-R1 671B",
       "min_vram_gb": 492,
       "recommended_gpu": "CMP 170HX",
-      "cheapest_usd_hr": 3.2,
+      "cheapest_usd_hr": 2.88,
       "guide_url": "https://picksignals.ai/run/deepseek-r1-671b"
     },
     {
@@ -351,55 +351,55 @@
       "name": "DeepSeek-V3",
       "min_vram_gb": 492,
       "recommended_gpu": "CMP 170HX",
-      "cheapest_usd_hr": 3.2,
+      "cheapest_usd_hr": 2.88,
       "guide_url": "https://picksignals.ai/run/deepseek-v3"
     },
     {
       "slug": "qwen-2-5-72b",
       "name": "Qwen2.5 72B Instruct",
       "min_vram_gb": 56,
-      "recommended_gpu": "P104100",
-      "cheapest_usd_hr": 0.131481,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/qwen-2-5-72b"
     },
     {
       "slug": "qwen-2-5-coder-32b",
       "name": "Qwen2.5-Coder 32B Instruct",
       "min_vram_gb": 28,
-      "recommended_gpu": "GTX 1070",
-      "cheapest_usd_hr": 0.05,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/qwen-2-5-coder-32b"
     },
     {
       "slug": "qwen-3-32b",
       "name": "Qwen3 32B",
       "min_vram_gb": 28,
-      "recommended_gpu": "GTX 1070",
-      "cheapest_usd_hr": 0.05,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/qwen-3-32b"
     },
     {
       "slug": "llama-3-3-70b",
       "name": "Llama 3.3 70B Instruct",
       "min_vram_gb": 55,
-      "recommended_gpu": "P104100",
-      "cheapest_usd_hr": 0.131481,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/llama-3-3-70b"
     },
     {
       "slug": "llama-3-1-8b",
       "name": "Llama 3.1 8B Instruct",
       "min_vram_gb": 8,
-      "recommended_gpu": "GTX 1070",
-      "cheapest_usd_hr": 0.008333,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/llama-3-1-8b"
     },
     {
       "slug": "llama-3-1-405b",
       "name": "Llama 3.1 405B Instruct",
       "min_vram_gb": 300,
-      "recommended_gpu": "L40S",
-      "cheapest_usd_hr": 3.04,
+      "recommended_gpu": "H100 PCIE",
+      "cheapest_usd_hr": 2.083333,
       "guide_url": "https://picksignals.ai/run/llama-3-1-405b"
     },
     {
@@ -407,103 +407,103 @@
       "name": "Mistral Large 2",
       "min_vram_gb": 97,
       "recommended_gpu": "V100SXM232GB",
-      "cheapest_usd_hr": 0.34375,
+      "cheapest_usd_hr": 0.416667,
       "guide_url": "https://picksignals.ai/run/mistral-large-2"
     },
     {
       "slug": "gemma-3-27b",
       "name": "Gemma 3 27B IT",
       "min_vram_gb": 24,
-      "recommended_gpu": "CMP 30HX",
-      "cheapest_usd_hr": 0.047222,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/gemma-3-27b"
     },
     {
       "slug": "flux-1-dev",
       "name": "FLUX.1 [dev]",
       "min_vram_gb": 16,
-      "recommended_gpu": "RTX 4000 Ada",
-      "cheapest_usd_hr": 0.041667,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/flux-1-dev"
     },
     {
       "slug": "sdxl-comfyui",
       "name": "SDXL in ComfyUI",
       "min_vram_gb": 8,
-      "recommended_gpu": "GTX 1070",
-      "cheapest_usd_hr": 0.008333,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/sdxl-comfyui"
     },
     {
       "slug": "wan-2-1-14b",
       "name": "Wan2.1 T2V-14B",
       "min_vram_gb": 16,
-      "recommended_gpu": "RTX 4000 Ada",
-      "cheapest_usd_hr": 0.041667,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/wan-2-1-14b"
     },
     {
       "slug": "hunyuan-video",
       "name": "HunyuanVideo",
       "min_vram_gb": 45,
-      "recommended_gpu": "CMP 170HX",
-      "cheapest_usd_hr": 0.25,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/hunyuan-video"
     },
     {
       "slug": "flux-2-dev",
       "name": "FLUX.2 [dev]",
       "min_vram_gb": 24,
-      "recommended_gpu": "V100SXM232GB",
-      "cheapest_usd_hr": 0.085938,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/flux-2-dev"
     },
     {
       "slug": "qwen-image-2-1",
       "name": "Qwen-Image 2.1",
       "min_vram_gb": 12,
-      "recommended_gpu": "RTX 3060",
-      "cheapest_usd_hr": 0.036806,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/qwen-image-2-1"
     },
     {
       "slug": "z-image-turbo",
       "name": "Z-Image-Turbo",
       "min_vram_gb": 8,
-      "recommended_gpu": "GTX 1070",
-      "cheapest_usd_hr": 0.008333,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/z-image-turbo"
     },
     {
       "slug": "minimax-h3",
       "name": "MiniMax H3",
       "min_vram_gb": 24,
-      "recommended_gpu": "V100SXM232GB",
-      "cheapest_usd_hr": 0.085938,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/minimax-h3"
     },
     {
       "slug": "wan-2-2-a14b",
       "name": "Wan2.2 T2V-A14B",
       "min_vram_gb": 24,
-      "recommended_gpu": "V100SXM232GB",
-      "cheapest_usd_hr": 0.085938,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/wan-2-2-a14b"
     },
     {
       "slug": "ltx-2-5",
       "name": "LTX-2.5",
       "min_vram_gb": 32,
-      "recommended_gpu": "V100SXM232GB",
-      "cheapest_usd_hr": 0.085938,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/ltx-2-5"
     },
     {
       "slug": "hunyuan-video-1-5",
       "name": "HunyuanVideo 1.5",
       "min_vram_gb": 14,
-      "recommended_gpu": "T4",
-      "cheapest_usd_hr": 0.039583,
+      "recommended_gpu": "A100 SXM4",
+      "cheapest_usd_hr": 0.004167,
       "guide_url": "https://picksignals.ai/run/hunyuan-video-1-5"
     }
   ]
