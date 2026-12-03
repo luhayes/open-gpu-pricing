@@ -1,0 +1,32 @@
+{
+  "name": "picksignals-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for PickSignals daily cloud GPU rental prices, provider comparisons and price history.",
+  "type": "module",
+  "bin": { "picksignals-mcp": "dist/index.js" },
+  "engines": { "node": ">=22" },
+  "homepage": "https://picksignals.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luhayes/open-gpu-pricing.git",
+    "directory": "mcp"
+  },
+  "license": "SEE LICENSE IN dist/LICENSE",
+  "keywords": ["mcp", "gpu", "cloud-gpu", "gpu-pricing", "h100", "rtx-4090", "rtx-5090", "vast-ai", "runpod", "picksignals"],
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "node dist/index.js",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "~0.28.2",
+    "typescript": "~5.9.3"
+  }
+}

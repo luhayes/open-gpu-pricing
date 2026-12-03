@@ -1,6 +1,6 @@
 const site = 'https://picksignals.ai';
 const highlighted = ['H100', 'H200', 'B200', 'RTX 5090'];
-const providers = [
+export const providers = [
   {
     name: 'Vast.ai', slug: 'vast-ai', billing: 'Host-set on-demand rates', spot: '[Interruptible bids](https://vast.ai/article/Rental-Types), on-demand sampled',
     workload: 'Batch inference on independent hosts', comparison: 'runpod-vs-vast-ai',

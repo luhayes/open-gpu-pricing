@@ -86,6 +86,22 @@ Each estimate is the hourly price of the cheapest **whole instance** that met th
 
 GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily-summary.json) daily at 03:00 UTC. A successful update adds rows for a new date. A corrected price replaces the row with the same date, GPU and provider. An unavailable or invalid summary leaves the previous files in place.
 
+## PickSignals MCP Server (Claude Code / Cursor)
+
+Ask your agent for the cheapest GPU with the memory you need, compare H100 rates by provider, or look up a GPU’s daily price history. The read-only server returns dated USD-per-GPU-hour prices and links to live stock on PickSignals.ai.
+
+After npm publication, add this to your client’s MCP configuration (Node.js 22+).
+
+```json
+{
+  "mcpServers": {
+    "picksignals": { "command": "npx", "args": ["-y", "picksignals-mcp"] }
+  }
+}
+```
+
+To use the server from a checkout, build it with `npm ci --prefix mcp && npm run build --prefix mcp` and launch `node mcp/dist/index.js`. [Configuration, tools and offline behavior](mcp/README.md)
+
 ## Usage
 
 Two standalone Python 3 examples read the published files from GitHub Raw. From a checkout, run either command.
@@ -122,4 +138,4 @@ Credit [PickSignals.ai](https://picksignals.ai) when reusing the data, link to [
 
 Suggested citation: **PickSignals.ai, Open Cloud GPU Pricing Dataset, UTC snapshot YYYY-MM-DD.** [Source](https://picksignals.ai) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The data, generated pricing tables and trend chart use CC BY 4.0. The scripts, examples and workflow use the MIT License. [License terms](LICENSE)
+The data, generated pricing tables and trend chart use CC BY 4.0. The scripts, examples, workflow and MCP server code use the MIT License. [License terms](LICENSE)
