@@ -4,16 +4,16 @@
 <rect x=".5" y=".5" width="799" height="244" rx="8" fill="#fff" stroke="#d8e1e9"/>
 <g font-family="system-ui, sans-serif" font-size="14" fill="#263d52">
 <text x="22" y="30" font-size="18" font-weight="600">Daily minimum · USD per GPU-hour</text>
-<text x="22" y="51" font-size="13" fill="#54697a">2026-11-27 – 2026-11-30 UTC</text>
+<text x="22" y="51" font-size="13" fill="#54697a">2026-11-27 – 2026-12-02 UTC</text>
 <line x1="464" x2="482" y1="25" y2="25" stroke="#2059a3" stroke-width="3" stroke-dasharray="none"/>
 <text x="487" y="30" font-size="13">H100</text>
-<text x="487" y="50" font-size="13" fill="#2059a3"><title>2026-11-30 UTC</title>$0.416667</text>
+<text x="487" y="50" font-size="13" fill="#2059a3"><title>2026-12-02 UTC</title>$0.416667</text>
 <line x1="568" x2="586" y1="25" y2="25" stroke="#aa5119" stroke-width="3" stroke-dasharray="8 4"/>
 <text x="591" y="30" font-size="13">A100 80GB</text>
-<text x="591" y="50" font-size="13" fill="#aa5119"><title>2026-11-30 UTC</title>$0.50</text>
+<text x="591" y="50" font-size="13" fill="#aa5119"><title>2026-12-02 UTC</title>$0.50</text>
 <line x1="672" x2="690" y1="25" y2="25" stroke="#007563" stroke-width="3" stroke-dasharray="2 4"/>
 <text x="695" y="30" font-size="13">RTX 4090</text>
-<text x="695" y="50" font-size="13" fill="#007563"><title>2026-11-30 UTC</title>$0.006458</text>
+<text x="695" y="50" font-size="13" fill="#007563"><title>2026-12-02 UTC</title>$0.116667</text>
 <line x1="74" x2="766" y1="202" y2="202" stroke="#dee6ed"/>
 <text x="64" y="206" text-anchor="end" font-size="12">$0.00</text>
 <line x1="74" x2="766" y1="157.33333333333334" y2="157.33333333333334" stroke="#dee6ed"/>
@@ -23,29 +23,32 @@
 <line x1="74" x2="766" y1="68" y2="68" stroke="#dee6ed"/>
 <text x="64" y="72" text-anchor="end" font-size="12">$0.60</text>
 <text x="74.0" y="227" text-anchor="middle" font-size="12">11-27</text>
-<text x="304.7" y="227" text-anchor="middle" font-size="12">11-28</text>
-<text x="535.3" y="227" text-anchor="middle" font-size="12">11-29</text>
-<text x="766.0" y="227" text-anchor="middle" font-size="12">11-30</text>
+<text x="350.8" y="227" text-anchor="middle" font-size="12">11-29</text>
+<text x="489.2" y="227" text-anchor="middle" font-size="12">11-30</text>
+<text x="766.0" y="227" text-anchor="middle" font-size="12">12-02</text>
 <g data-gpu="H100">
-<path d="M74.0 90.3 L304.7 109.9 L535.3 143.8 L766.0 108.9" fill="none" stroke="#2059a3" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M74.0 90.3 L212.4 109.9 L350.8 143.8 L489.2 108.9 M766.0 108.9" fill="none" stroke="#2059a3" stroke-width="2.5" stroke-dasharray="none"/>
 <circle cx="74.0" cy="90.3" r="3.5" fill="#2059a3"><title>2026-11-27 · H100 · $0.50/GPU-hour</title></circle>
-<circle cx="304.7" cy="109.9" r="3.5" fill="#2059a3"><title>2026-11-28 · H100 · $0.4125/GPU-hour</title></circle>
-<circle cx="535.3" cy="143.8" r="3.5" fill="#2059a3"><title>2026-11-29 · H100 · $0.260417/GPU-hour</title></circle>
-<circle cx="766.0" cy="108.9" r="3.5" fill="#2059a3"><title>2026-11-30 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="212.4" cy="109.9" r="3.5" fill="#2059a3"><title>2026-11-28 · H100 · $0.4125/GPU-hour</title></circle>
+<circle cx="350.8" cy="143.8" r="3.5" fill="#2059a3"><title>2026-11-29 · H100 · $0.260417/GPU-hour</title></circle>
+<circle cx="489.2" cy="108.9" r="3.5" fill="#2059a3"><title>2026-11-30 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="766.0" cy="108.9" r="3.5" fill="#2059a3"><title>2026-12-02 · H100 · $0.416667/GPU-hour</title></circle>
 </g>
 <g data-gpu="A100 80GB">
-<path d="M74.0 85.6 L304.7 201.1 L535.3 90.3 L766.0 90.3" fill="none" stroke="#aa5119" stroke-width="2.5" stroke-dasharray="8 4"/>
+<path d="M74.0 85.6 L212.4 201.1 L350.8 90.3 L489.2 90.3 M766.0 90.3" fill="none" stroke="#aa5119" stroke-width="2.5" stroke-dasharray="8 4"/>
 <circle cx="74.0" cy="85.6" r="3.5" fill="#aa5119"><title>2026-11-27 · A100 80GB · $0.5211/GPU-hour</title></circle>
-<circle cx="304.7" cy="201.1" r="3.5" fill="#aa5119"><title>2026-11-28 · A100 80GB · $0.004167/GPU-hour</title></circle>
-<circle cx="535.3" cy="90.3" r="3.5" fill="#aa5119"><title>2026-11-29 · A100 80GB · $0.50/GPU-hour</title></circle>
-<circle cx="766.0" cy="90.3" r="3.5" fill="#aa5119"><title>2026-11-30 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="212.4" cy="201.1" r="3.5" fill="#aa5119"><title>2026-11-28 · A100 80GB · $0.004167/GPU-hour</title></circle>
+<circle cx="350.8" cy="90.3" r="3.5" fill="#aa5119"><title>2026-11-29 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="489.2" cy="90.3" r="3.5" fill="#aa5119"><title>2026-11-30 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="766.0" cy="90.3" r="3.5" fill="#aa5119"><title>2026-12-02 · A100 80GB · $0.50/GPU-hour</title></circle>
 </g>
 <g data-gpu="RTX 4090">
-<path d="M74.0 155.5 L304.7 201.1 L535.3 201.2 L766.0 200.6" fill="none" stroke="#007563" stroke-width="2.5" stroke-dasharray="2 4"/>
+<path d="M74.0 155.5 L212.4 201.1 L350.8 201.2 L489.2 200.6 M766.0 175.9" fill="none" stroke="#007563" stroke-width="2.5" stroke-dasharray="2 4"/>
 <circle cx="74.0" cy="155.5" r="3.5" fill="#007563"><title>2026-11-27 · RTX 4090 · $0.208333/GPU-hour</title></circle>
-<circle cx="304.7" cy="201.1" r="3.5" fill="#007563"><title>2026-11-28 · RTX 4090 · $0.004167/GPU-hour</title></circle>
-<circle cx="535.3" cy="201.2" r="3.5" fill="#007563"><title>2026-11-29 · RTX 4090 · $0.003646/GPU-hour</title></circle>
-<circle cx="766.0" cy="200.6" r="3.5" fill="#007563"><title>2026-11-30 · RTX 4090 · $0.006458/GPU-hour</title></circle>
+<circle cx="212.4" cy="201.1" r="3.5" fill="#007563"><title>2026-11-28 · RTX 4090 · $0.004167/GPU-hour</title></circle>
+<circle cx="350.8" cy="201.2" r="3.5" fill="#007563"><title>2026-11-29 · RTX 4090 · $0.003646/GPU-hour</title></circle>
+<circle cx="489.2" cy="200.6" r="3.5" fill="#007563"><title>2026-11-30 · RTX 4090 · $0.006458/GPU-hour</title></circle>
+<circle cx="766.0" cy="175.9" r="3.5" fill="#007563"><title>2026-12-02 · RTX 4090 · $0.116667/GPU-hour</title></circle>
 </g>
 </g>
 </svg>
