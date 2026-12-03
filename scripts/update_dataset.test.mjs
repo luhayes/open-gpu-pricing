@@ -238,7 +238,7 @@ test('damaged README or history fails the update before any file is replaced', a
 test('CLI accepts SUMMARY_URL, emits the UTC edition for Actions and exits 1 on validation failure', async t => {
   const directory = await workspace(t);
   await mkdir(join(directory, 'scripts'));
-  for (const file of ['update_dataset.mjs', 'gpu_trends.mjs', 'provider_reference.mjs']) {
+  for (const file of ['update_dataset.mjs', 'gpu_trends.mjs', 'provider_reference.mjs', 'pricing-data.mjs']) {
     await copyFile(new URL('./' + file, import.meta.url), join(directory, 'scripts', file));
   }
   const output = join(directory, 'actions-output');

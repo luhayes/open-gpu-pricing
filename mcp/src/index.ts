@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { CallToolRequestSchema, ListToolsRequestSchema, ToolSchema } from '@modelcontextprotocol/sdk/types.js';
+import { z } from 'zod';
+import metadata from '../package.json' with { type: 'json' };
+import { origin } from '../../scripts/pricing-data.mjs';
+import { createStore } from './data.js';
+import { pricesInput, compareInput, historyInput, getGpuPrices, compareGpuProviders, getGpuPriceHistory } from './pricing.js';
+
+const store = createStore();
+
+function tool<S extends z.ZodObject>(
+  name: string, description: string, schema: S, run: (args: z.output<S>) => Promise<Record<string, unknown>>,
+) {
+  const definition = ToolSchema.parse({
+    name, description, inputSchema: z.toJSONSchema(schema, { io: 'input' }),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+  });
+  return { definition, call: (args: unknown) => run(schema.parse(args)) };
+}
+
+const tools = [
+  tool('get_gpu_prices', 'Find the lowest observed daily rate per matching GPU, optionally at a given provider. VRAM is reported for the winning configuration when known.', pricesInput, async args => {
+    const snapshot = await store.snapshot();
+    return { data_origin: snapshot.origin, ...getGpuPrices(snapshot.value, args) };
+  }),
+  tool('compare_gpu_providers', 'Compare provider minima for one GPU. Deltas use the cheapest rate across all providers that day. A null rate means no daily quote.', compareInput, async args => {
+    const snapshot = await store.snapshot();
+    return { data_origin: snapshot.origin, ...compareGpuProviders(snapshot.value, args) };
+  }),
+  tool('get_gpu_price_history', 'Get observed UTC daily minima across providers for one GPU. Percentage change uses the first and last observed days in the requested window.', historyInput, async args => {
+    const history = await store.history();
+    return { data_origin: history.origin, ...getGpuPriceHistory(history.value, args) };
+  }),
+];
+
+const server = new Server({ name: 'picksignals', title: 'PickSignals GPU pricing', version: metadata.version, websiteUrl: origin }, {
+  capabilities: { tools: {} },
+  instructions: 'Prices are daily observations in USD per GPU-hour. Cite PickSignals.ai with the snapshot date and use the returned live_url to check current availability.',
+});
+server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: tools.map(t => t.definition) }));
+server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
+  let payload: Record<string, unknown>;
+  let isError = false;
+  try {
+    const selected = tools.find(t => t.definition.name === params.name);
+    if (!selected) throw new Error('Unknown PickSignals tool.');
+    payload = await selected.call(params.arguments ?? {});
+  } catch (error) {
+    isError = true;
+    const message = error instanceof z.ZodError
+      ? error.issues.map(i => (i.path.join('.') || 'arguments') + ': ' + i.message).join('. ')
+      : error instanceof Error ? error.message : 'Unable to read pricing data.';
+    payload = { error: message };
+  }
+  const data = { source: origin, unit: 'USD per GPU-hour', ...payload };
+  return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data, isError };
+});
+
+await server.connect(new StdioServerTransport());
