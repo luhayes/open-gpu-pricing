@@ -2,7 +2,7 @@
 
 > Note: This repository publishes a daily summary snapshot (updated once every 24 hours) for benchmarks, blogs, and research. For live 15-minute availability (2,300+ exact offers), 7-day price trends, and price-drop email alerts, visit [PickSignals.ai](https://picksignals.ai).
 
-<!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-02
+<!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-03
 
 ## GPU price trends
 
@@ -17,10 +17,10 @@ Each row gives the lowest observed USD price for one GPU-hour during the snapsho
 <!-- START:GPU_TABLE -->
 | GPU | VRAM | Lowest $/hr | Cheapest Provider | Live Offers |
 | --- | ---: | ---: | --- | --- |
-| RTX 3090 | 24 GB | $0.09 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-3090#rental-offers) |
-| RTX 4090 | 192 GB | $0.116667 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-4090#rental-offers) |
-| RTX 5090 | 32 GB | $0.270833 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-5090#rental-offers) |
-| L40S | 48 GB | $0.38 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/l40s#rental-offers) |
+| RTX 3090 | 24 GB | $0.038333 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-3090#rental-offers) |
+| RTX 4090 | 24 GB | $0.054167 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-4090#rental-offers) |
+| RTX 5090 | 32 GB | $0.25 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-5090#rental-offers) |
+| L40S | 48 GB | $0.37 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/l40s#rental-offers) |
 | A100 80GB | 80 GB | $0.50 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/a100#rental-offers) |
 | H100 | 80 GB | $0.416667 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/h100#rental-offers) |
 | H200 | 141 GB | $3.320789 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
@@ -34,7 +34,7 @@ The GPU column shows which of [H100](https://picksignals.ai/gpu/h100), [H200](ht
 <!-- START:PROVIDER_TABLE -->
 | Provider | Billing | Spot support and coverage | Example workload | Selected GPUs quoted | Compare with |
 | --- | --- | --- | --- | --- | --- |
-| [Vast.ai](https://picksignals.ai/providers/vast-ai) | Host-set on-demand rates | [Interruptible bids](https://vast.ai/article/Rental-Types), on-demand sampled | Batch inference on independent hosts | H100, H200, RTX 5090 | [RunPod](https://picksignals.ai/compare/runpod-vs-vast-ai) |
+| [Vast.ai](https://picksignals.ai/providers/vast-ai) | Host-set on-demand rates | [Interruptible bids](https://vast.ai/article/Rental-Types), on-demand sampled | Batch inference on independent hosts | H100, H200, B200, RTX 5090 | [RunPod](https://picksignals.ai/compare/runpod-vs-vast-ai) |
 | [RunPod](https://picksignals.ai/providers/runpod) | Community or Secure Cloud Pods | Check the selected Pod tier. [On-demand rates](https://docs.runpod.io/pods/pricing) sampled. | Containerized inference and notebooks | H100, H200, B200, RTX 5090 | [Vast.ai](https://picksignals.ai/compare/runpod-vs-vast-ai) |
 | [Novita AI](https://picksignals.ai/providers/novita) | GPU instances, storage billed separately | [Spot instances](https://blogs.novita.ai/novita-ai-spot-instances/), on-demand sampled | Deploy an inference service on a GPU instance | — | [RunPod](https://picksignals.ai/compare/runpod-vs-novita) |
 | [Spheron](https://picksignals.ai/providers/spheron) | Dedicated, Spot and Cluster instances | [Spot by configuration](https://www.spheron.network/features/on-demand-instances/) | Compare regions across underlying clouds | H100, H200, B200 | [RunPod](https://picksignals.ai/compare/runpod-vs-spheron) |
@@ -52,28 +52,28 @@ Each estimate is the hourly price of the cheapest **whole instance** that met th
 <!-- START:MODEL_TABLE -->
 | Model | Min VRAM | Cheapest GPU | Est. $/hr | Guide |
 | --- | ---: | --- | ---: | --- |
-| DeepSeek-R1-Distill-Llama-70B | 55 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
-| DeepSeek-R1 671B | 492 GB | GB300 | $2.0022 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
-| DeepSeek-V3 | 492 GB | GB300 | $2.0022 | [Guide](https://picksignals.ai/run/deepseek-v3) |
-| Qwen2.5 72B Instruct | 56 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
-| Qwen2.5-Coder 32B Instruct | 28 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
-| Qwen3 32B | 28 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
-| Llama 3.3 70B Instruct | 55 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
-| Llama 3.1 8B Instruct | 8 GB | GTX 1070 | $0.0125 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
-| Llama 3.1 405B Instruct | 300 GB | GB300 | $2.0022 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
-| Mistral Large 2 | 97 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/mistral-large-2) |
-| Gemma 3 27B IT | 24 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/gemma-3-27b) |
-| FLUX.1 \[dev\] | 16 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/flux-1-dev) |
-| SDXL in ComfyUI | 8 GB | GTX 1070 | $0.0125 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
-| Wan2.1 T2V-14B | 16 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
-| HunyuanVideo | 45 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/hunyuan-video) |
-| FLUX.2 \[dev\] | 24 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/flux-2-dev) |
-| Qwen-Image 2.1 | 12 GB | M40 | $0.024167 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
-| Z-Image-Turbo | 8 GB | GTX 1070 | $0.0125 | [Guide](https://picksignals.ai/run/z-image-turbo) |
-| MiniMax H3 | 24 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/minimax-h3) |
-| Wan2.2 T2V-A14B | 24 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
-| LTX-2.5 | 32 GB | RTX 3060 | $0.045833 | [Guide](https://picksignals.ai/run/ltx-2-5) |
-| HunyuanVideo 1.5 | 14 GB | T4 | $0.033333 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
+| DeepSeek-R1-Distill-Llama-70B | 55 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
+| DeepSeek-R1 671B | 492 GB | CMP 50HX | $0.041667 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
+| DeepSeek-V3 | 492 GB | CMP 50HX | $0.041667 | [Guide](https://picksignals.ai/run/deepseek-v3) |
+| Qwen2.5 72B Instruct | 56 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
+| Qwen2.5-Coder 32B Instruct | 28 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
+| Qwen3 32B | 28 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
+| Llama 3.3 70B Instruct | 55 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
+| Llama 3.1 8B Instruct | 8 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
+| Llama 3.1 405B Instruct | 300 GB | CMP 50HX | $0.020833 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
+| Mistral Large 2 | 97 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/mistral-large-2) |
+| Gemma 3 27B IT | 24 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/gemma-3-27b) |
+| FLUX.1 \[dev\] | 16 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/flux-1-dev) |
+| SDXL in ComfyUI | 8 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
+| Wan2.1 T2V-14B | 16 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
+| HunyuanVideo | 45 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/hunyuan-video) |
+| FLUX.2 \[dev\] | 24 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/flux-2-dev) |
+| Qwen-Image 2.1 | 12 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
+| Z-Image-Turbo | 8 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/z-image-turbo) |
+| MiniMax H3 | 24 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/minimax-h3) |
+| Wan2.2 T2V-A14B | 24 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
+| LTX-2.5 | 32 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/ltx-2-5) |
+| HunyuanVideo 1.5 | 14 GB | CMP 50HX | $0.010417 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
 <!-- END:MODEL_TABLE -->
 
 ## Data files
