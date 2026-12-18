@@ -2,7 +2,7 @@
 
 > Note: This repository publishes a daily summary snapshot (updated once every 24 hours) for benchmarks, blogs, and research. For live 15-minute availability (2,300+ exact offers), 7-day price trends, and price-drop email alerts, visit [PickSignals.ai](https://picksignals.ai).
 
-<!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-16
+<!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-17
 
 ## GPU price trends
 
@@ -18,9 +18,9 @@ Each row gives the lowest observed USD price for one GPU-hour during the snapsho
 | GPU | VRAM | Lowest $/hr | Cheapest Provider | Live Offers |
 | --- | ---: | ---: | --- | --- |
 | RTX 3090 | 24 GB | $0.091667 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-3090#rental-offers) |
-| RTX 4090 | 24 GB | $0.14 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/rtx-4090#rental-offers) |
+| RTX 4090 | 24 GB | $0.1875 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-4090#rental-offers) |
 | RTX 5090 | 32 GB | $0.2275 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-5090#rental-offers) |
-| L40S | 48 GB | $0.40 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/l40s#rental-offers) |
+| L40S | 45 GB | $0.333333 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/l40s#rental-offers) |
 | A100 80GB | 80 GB | $0.270833 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/a100#rental-offers) |
 | H100 | 94 GB | $0.875 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/h100#rental-offers) |
 | H200 | 141 GB | $1.365 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
@@ -52,32 +52,32 @@ Each estimate is the hourly price of the cheapest **whole instance** that met th
 <!-- START:MODEL_TABLE -->
 | Model | Min VRAM | Cheapest GPU | Est. $/hr | Guide |
 | --- | ---: | --- | ---: | --- |
-| DeepSeek-R1-Distill-Llama-70B | 55 GB | V100PCIE32GB | $0.108333 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
-| DeepSeek-R1 671B | 492 GB | A100 SXM4 | $6.96 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
-| DeepSeek-V3 | 492 GB | A100 SXM4 | $6.96 | [Guide](https://picksignals.ai/run/deepseek-v3) |
-| Qwen4-35B-A3B | 45 GB | V100PCIE32GB | $0.108333 | [Guide](https://picksignals.ai/run/qwen4-35b-a3b) |
-| Qwen3.8-27B | 25 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/qwen3-8-27b) |
+| DeepSeek-R1-Distill-Llama-70B | 55 GB | P104100 | $0.116667 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
+| DeepSeek-R1 671B | 492 GB | A100 SXM4 | $8.00 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
+| DeepSeek-V3 | 492 GB | A100 SXM4 | $8.00 | [Guide](https://picksignals.ai/run/deepseek-v3) |
+| Qwen4-35B-A3B | 45 GB | P104100 | $0.116667 | [Guide](https://picksignals.ai/run/qwen4-35b-a3b) |
+| Qwen3.8-27B | 25 GB | P104100 | $0.055556 | [Guide](https://picksignals.ai/run/qwen3-8-27b) |
 | Qwen3.5-9B | 9 GB | GTX 1060 6GB | $0.02381 | [Guide](https://picksignals.ai/run/qwen3-5-9b) |
-| Qwen2.5 72B Instruct | 56 GB | V100PCIE32GB | $0.108333 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
-| Qwen2.5-Coder 32B Instruct | 28 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
-| Qwen3 32B | 28 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
-| Llama 3.3 70B Instruct | 55 GB | V100PCIE32GB | $0.108333 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
-| Llama 3.1 8B Instruct | 8 GB | P104100 | $0.008333 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
+| Qwen2.5 72B Instruct | 56 GB | P104100 | $0.116667 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
+| Qwen2.5-Coder 32B Instruct | 28 GB | P104100 | $0.055556 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
+| Qwen3 32B | 28 GB | P104100 | $0.055556 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
+| Llama 3.3 70B Instruct | 55 GB | P104100 | $0.116667 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
+| Llama 3.1 8B Instruct | 8 GB | P104100 | $0.013333 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
 | Llama 3.1 405B Instruct | 300 GB | CMP 170HX | $1.52 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
-| Mistral Large 2 | 97 GB | V100SXM232GB | $0.22875 | [Guide](https://picksignals.ai/run/mistral-large-2) |
+| Mistral Large 2 | 97 GB | V100SXM232GB | $0.174583 | [Guide](https://picksignals.ai/run/mistral-large-2) |
 | Gemma 3 27B IT | 24 GB | GTX 1060 6GB | $0.047619 | [Guide](https://picksignals.ai/run/gemma-3-27b) |
 | Gemma 4 26B A4B IT | 23 GB | GTX 1060 6GB | $0.047619 | [Guide](https://picksignals.ai/run/gemma-4-26b-a4b-it) |
-| FLUX.1 \[dev\] | 16 GB | CMP 100210 | $0.04 | [Guide](https://picksignals.ai/run/flux-1-dev) |
-| SDXL in ComfyUI | 8 GB | P104100 | $0.008333 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
-| Wan2.1 T2V-14B | 16 GB | CMP 100210 | $0.04 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
-| HunyuanVideo | 45 GB | RTX 6000 Ada | $0.208333 | [Guide](https://picksignals.ai/run/hunyuan-video) |
-| FLUX.2 \[dev\] | 24 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/flux-2-dev) |
-| Qwen-Image 2.1 | 12 GB | RTX 3060 | $0.03125 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
-| Z-Image-Turbo | 8 GB | P104100 | $0.008333 | [Guide](https://picksignals.ai/run/z-image-turbo) |
-| MiniMax H3 | 24 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/minimax-h3) |
-| Wan2.2 T2V-A14B | 24 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
-| LTX-2.5 | 32 GB | V100PCIE32GB | $0.054167 | [Guide](https://picksignals.ai/run/ltx-2-5) |
-| HunyuanVideo 1.5 | 14 GB | CMP 100210 | $0.04 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
+| FLUX.1 \[dev\] | 16 GB | CMP 100210 | $0.035417 | [Guide](https://picksignals.ai/run/flux-1-dev) |
+| SDXL in ComfyUI | 8 GB | P104100 | $0.013333 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
+| Wan2.1 T2V-14B | 16 GB | CMP 100210 | $0.035417 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
+| HunyuanVideo | 45 GB | CMP 170HX | $0.145833 | [Guide](https://picksignals.ai/run/hunyuan-video) |
+| FLUX.2 \[dev\] | 24 GB | V100PCIE32GB | $0.06875 | [Guide](https://picksignals.ai/run/flux-2-dev) |
+| Qwen-Image 2.1 | 12 GB | RTX 3060 | $0.033333 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
+| Z-Image-Turbo | 8 GB | P104100 | $0.013333 | [Guide](https://picksignals.ai/run/z-image-turbo) |
+| MiniMax H3 | 24 GB | V100PCIE32GB | $0.06875 | [Guide](https://picksignals.ai/run/minimax-h3) |
+| Wan2.2 T2V-A14B | 24 GB | V100PCIE32GB | $0.06875 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
+| LTX-2.5 | 32 GB | V100PCIE32GB | $0.06875 | [Guide](https://picksignals.ai/run/ltx-2-5) |
+| HunyuanVideo 1.5 | 14 GB | CMP 100210 | $0.035417 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
 <!-- END:MODEL_TABLE -->
 
 ## Data files
