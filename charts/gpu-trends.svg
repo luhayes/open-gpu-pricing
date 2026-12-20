@@ -4,16 +4,16 @@
 <rect x=".5" y=".5" width="799" height="244" rx="8" fill="#fff" stroke="#d8e1e9"/>
 <g font-family="system-ui, sans-serif" font-size="14" fill="#263d52">
 <text x="22" y="30" font-size="18" font-weight="600">Daily minimum · USD per GPU-hour</text>
-<text x="22" y="51" font-size="13" fill="#54697a">2026-11-27 – 2026-12-18 UTC</text>
+<text x="22" y="51" font-size="13" fill="#54697a">2026-11-27 – 2026-12-19 UTC</text>
 <line x1="464" x2="482" y1="25" y2="25" stroke="#2059a3" stroke-width="3" stroke-dasharray="none"/>
 <text x="487" y="30" font-size="13">H100</text>
-<text x="487" y="50" font-size="13" fill="#2059a3"><title>2026-12-18 UTC</title>$0.875</text>
+<text x="487" y="50" font-size="13" fill="#2059a3"><title>2026-12-19 UTC</title>$0.875</text>
 <line x1="568" x2="586" y1="25" y2="25" stroke="#aa5119" stroke-width="3" stroke-dasharray="8 4"/>
 <text x="591" y="30" font-size="13">A100 80GB</text>
-<text x="591" y="50" font-size="13" fill="#aa5119"><title>2026-12-18 UTC</title>$0.270833</text>
+<text x="591" y="50" font-size="13" fill="#aa5119"><title>2026-12-19 UTC</title>$0.270833</text>
 <line x1="672" x2="690" y1="25" y2="25" stroke="#007563" stroke-width="3" stroke-dasharray="2 4"/>
 <text x="695" y="30" font-size="13">RTX 4090</text>
-<text x="695" y="50" font-size="13" fill="#007563"><title>2026-12-18 UTC</title>$0.1875</text>
+<text x="695" y="50" font-size="13" fill="#007563"><title>2026-12-19 UTC</title>$0.1875</text>
 <line x1="74" x2="766" y1="202" y2="202" stroke="#dee6ed"/>
 <text x="64" y="206" text-anchor="end" font-size="12">$0.00</text>
 <line x1="74" x2="766" y1="135" y2="135" stroke="#dee6ed"/>
@@ -21,80 +21,83 @@
 <line x1="74" x2="766" y1="68" y2="68" stroke="#dee6ed"/>
 <text x="64" y="72" text-anchor="end" font-size="12">$1.00</text>
 <text x="74.0" y="227" text-anchor="middle" font-size="12">11-27</text>
-<text x="304.7" y="227" text-anchor="middle" font-size="12">12-04</text>
-<text x="535.3" y="227" text-anchor="middle" font-size="12">12-11</text>
-<text x="766.0" y="227" text-anchor="middle" font-size="12">12-18</text>
+<text x="294.2" y="227" text-anchor="middle" font-size="12">12-04</text>
+<text x="545.8" y="227" text-anchor="middle" font-size="12">12-12</text>
+<text x="766.0" y="227" text-anchor="middle" font-size="12">12-19</text>
 <g data-gpu="H100">
-<path d="M74.0 135.0 L107.0 146.7 L139.9 167.1 L172.9 146.2 M238.8 146.2 L271.7 146.2 L304.7 146.2 L337.6 146.2 L370.6 76.4 L403.5 76.4 L436.5 76.4 L469.4 140.6 L502.4 84.8 L535.3 84.8 L568.3 84.8 L601.2 84.8 L634.2 84.8 L667.1 140.6 L700.1 84.8 L733.0 84.8 L766.0 84.8" fill="none" stroke="#2059a3" stroke-width="2.5" stroke-dasharray="none"/>
+<path d="M74.0 135.0 L105.5 146.7 L136.9 167.1 L168.4 146.2 M231.3 146.2 L262.7 146.2 L294.2 146.2 L325.6 146.2 L357.1 76.4 L388.5 76.4 L420.0 76.4 L451.5 140.6 L482.9 84.8 L514.4 84.8 L545.8 84.8 L577.3 84.8 L608.7 84.8 L640.2 140.6 L671.6 84.8 L703.1 84.8 L734.5 84.8 L766.0 84.8" fill="none" stroke="#2059a3" stroke-width="2.5" stroke-dasharray="none"/>
 <circle cx="74.0" cy="135.0" r="3.5" fill="#2059a3"><title>2026-11-27 · H100 · $0.50/GPU-hour</title></circle>
-<circle cx="107.0" cy="146.7" r="3.5" fill="#2059a3"><title>2026-11-28 · H100 · $0.4125/GPU-hour</title></circle>
-<circle cx="139.9" cy="167.1" r="3.5" fill="#2059a3"><title>2026-11-29 · H100 · $0.260417/GPU-hour</title></circle>
-<circle cx="172.9" cy="146.2" r="3.5" fill="#2059a3"><title>2026-11-30 · H100 · $0.416667/GPU-hour</title></circle>
-<circle cx="238.8" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-02 · H100 · $0.416667/GPU-hour</title></circle>
-<circle cx="271.7" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-03 · H100 · $0.416667/GPU-hour</title></circle>
-<circle cx="304.7" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-04 · H100 · $0.416667/GPU-hour</title></circle>
-<circle cx="337.6" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-05 · H100 · $0.416667/GPU-hour</title></circle>
-<circle cx="370.6" cy="76.4" r="3.5" fill="#2059a3"><title>2026-12-06 · H100 · $0.9375/GPU-hour</title></circle>
-<circle cx="403.5" cy="76.4" r="3.5" fill="#2059a3"><title>2026-12-07 · H100 · $0.9375/GPU-hour</title></circle>
-<circle cx="436.5" cy="76.4" r="3.5" fill="#2059a3"><title>2026-12-08 · H100 · $0.9375/GPU-hour</title></circle>
-<circle cx="469.4" cy="140.6" r="3.5" fill="#2059a3"><title>2026-12-09 · H100 · $0.458333/GPU-hour</title></circle>
-<circle cx="502.4" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-10 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="535.3" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-11 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="568.3" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-12 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="601.2" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-13 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="634.2" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-14 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="667.1" cy="140.6" r="3.5" fill="#2059a3"><title>2026-12-15 · H100 · $0.458333/GPU-hour</title></circle>
-<circle cx="700.1" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-16 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="733.0" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-17 · H100 · $0.875/GPU-hour</title></circle>
-<circle cx="766.0" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-18 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="105.5" cy="146.7" r="3.5" fill="#2059a3"><title>2026-11-28 · H100 · $0.4125/GPU-hour</title></circle>
+<circle cx="136.9" cy="167.1" r="3.5" fill="#2059a3"><title>2026-11-29 · H100 · $0.260417/GPU-hour</title></circle>
+<circle cx="168.4" cy="146.2" r="3.5" fill="#2059a3"><title>2026-11-30 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="231.3" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-02 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="262.7" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-03 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="294.2" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-04 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="325.6" cy="146.2" r="3.5" fill="#2059a3"><title>2026-12-05 · H100 · $0.416667/GPU-hour</title></circle>
+<circle cx="357.1" cy="76.4" r="3.5" fill="#2059a3"><title>2026-12-06 · H100 · $0.9375/GPU-hour</title></circle>
+<circle cx="388.5" cy="76.4" r="3.5" fill="#2059a3"><title>2026-12-07 · H100 · $0.9375/GPU-hour</title></circle>
+<circle cx="420.0" cy="76.4" r="3.5" fill="#2059a3"><title>2026-12-08 · H100 · $0.9375/GPU-hour</title></circle>
+<circle cx="451.5" cy="140.6" r="3.5" fill="#2059a3"><title>2026-12-09 · H100 · $0.458333/GPU-hour</title></circle>
+<circle cx="482.9" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-10 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="514.4" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-11 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="545.8" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-12 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="577.3" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-13 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="608.7" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-14 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="640.2" cy="140.6" r="3.5" fill="#2059a3"><title>2026-12-15 · H100 · $0.458333/GPU-hour</title></circle>
+<circle cx="671.6" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-16 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="703.1" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-17 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="734.5" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-18 · H100 · $0.875/GPU-hour</title></circle>
+<circle cx="766.0" cy="84.8" r="3.5" fill="#2059a3"><title>2026-12-19 · H100 · $0.875/GPU-hour</title></circle>
 </g>
 <g data-gpu="A100 80GB">
-<path d="M74.0 132.2 L107.0 201.4 L139.9 135.0 L172.9 135.0 M238.8 135.0 L271.7 135.0 L304.7 160.1 L337.6 160.1 L370.6 146.2 L403.5 165.7 L436.5 94.8 L469.4 94.8 L502.4 94.8 L535.3 94.8 L568.3 94.8 L601.2 121.6 L634.2 135.0 L667.1 133.7 L700.1 165.7 L733.0 165.7 L766.0 165.7" fill="none" stroke="#aa5119" stroke-width="2.5" stroke-dasharray="8 4"/>
+<path d="M74.0 132.2 L105.5 201.4 L136.9 135.0 L168.4 135.0 M231.3 135.0 L262.7 135.0 L294.2 160.1 L325.6 160.1 L357.1 146.2 L388.5 165.7 L420.0 94.8 L451.5 94.8 L482.9 94.8 L514.4 94.8 L545.8 94.8 L577.3 121.6 L608.7 135.0 L640.2 133.7 L671.6 165.7 L703.1 165.7 L734.5 165.7 L766.0 165.7" fill="none" stroke="#aa5119" stroke-width="2.5" stroke-dasharray="8 4"/>
 <circle cx="74.0" cy="132.2" r="3.5" fill="#aa5119"><title>2026-11-27 · A100 80GB · $0.5211/GPU-hour</title></circle>
-<circle cx="107.0" cy="201.4" r="3.5" fill="#aa5119"><title>2026-11-28 · A100 80GB · $0.004167/GPU-hour</title></circle>
-<circle cx="139.9" cy="135.0" r="3.5" fill="#aa5119"><title>2026-11-29 · A100 80GB · $0.50/GPU-hour</title></circle>
-<circle cx="172.9" cy="135.0" r="3.5" fill="#aa5119"><title>2026-11-30 · A100 80GB · $0.50/GPU-hour</title></circle>
-<circle cx="238.8" cy="135.0" r="3.5" fill="#aa5119"><title>2026-12-02 · A100 80GB · $0.50/GPU-hour</title></circle>
-<circle cx="271.7" cy="135.0" r="3.5" fill="#aa5119"><title>2026-12-03 · A100 80GB · $0.50/GPU-hour</title></circle>
-<circle cx="304.7" cy="160.1" r="3.5" fill="#aa5119"><title>2026-12-04 · A100 80GB · $0.3125/GPU-hour</title></circle>
-<circle cx="337.6" cy="160.1" r="3.5" fill="#aa5119"><title>2026-12-05 · A100 80GB · $0.3125/GPU-hour</title></circle>
-<circle cx="370.6" cy="146.2" r="3.5" fill="#aa5119"><title>2026-12-06 · A100 80GB · $0.416667/GPU-hour</title></circle>
-<circle cx="403.5" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-07 · A100 80GB · $0.270833/GPU-hour</title></circle>
-<circle cx="436.5" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-08 · A100 80GB · $0.80/GPU-hour</title></circle>
-<circle cx="469.4" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-09 · A100 80GB · $0.80/GPU-hour</title></circle>
-<circle cx="502.4" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-10 · A100 80GB · $0.80/GPU-hour</title></circle>
-<circle cx="535.3" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-11 · A100 80GB · $0.80/GPU-hour</title></circle>
-<circle cx="568.3" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-12 · A100 80GB · $0.80/GPU-hour</title></circle>
-<circle cx="601.2" cy="121.6" r="3.5" fill="#aa5119"><title>2026-12-13 · A100 80GB · $0.60/GPU-hour</title></circle>
-<circle cx="634.2" cy="135.0" r="3.5" fill="#aa5119"><title>2026-12-14 · A100 80GB · $0.50/GPU-hour</title></circle>
-<circle cx="667.1" cy="133.7" r="3.5" fill="#aa5119"><title>2026-12-15 · A100 80GB · $0.51/GPU-hour</title></circle>
-<circle cx="700.1" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-16 · A100 80GB · $0.270833/GPU-hour</title></circle>
-<circle cx="733.0" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-17 · A100 80GB · $0.270833/GPU-hour</title></circle>
-<circle cx="766.0" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-18 · A100 80GB · $0.270833/GPU-hour</title></circle>
+<circle cx="105.5" cy="201.4" r="3.5" fill="#aa5119"><title>2026-11-28 · A100 80GB · $0.004167/GPU-hour</title></circle>
+<circle cx="136.9" cy="135.0" r="3.5" fill="#aa5119"><title>2026-11-29 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="168.4" cy="135.0" r="3.5" fill="#aa5119"><title>2026-11-30 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="231.3" cy="135.0" r="3.5" fill="#aa5119"><title>2026-12-02 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="262.7" cy="135.0" r="3.5" fill="#aa5119"><title>2026-12-03 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="294.2" cy="160.1" r="3.5" fill="#aa5119"><title>2026-12-04 · A100 80GB · $0.3125/GPU-hour</title></circle>
+<circle cx="325.6" cy="160.1" r="3.5" fill="#aa5119"><title>2026-12-05 · A100 80GB · $0.3125/GPU-hour</title></circle>
+<circle cx="357.1" cy="146.2" r="3.5" fill="#aa5119"><title>2026-12-06 · A100 80GB · $0.416667/GPU-hour</title></circle>
+<circle cx="388.5" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-07 · A100 80GB · $0.270833/GPU-hour</title></circle>
+<circle cx="420.0" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-08 · A100 80GB · $0.80/GPU-hour</title></circle>
+<circle cx="451.5" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-09 · A100 80GB · $0.80/GPU-hour</title></circle>
+<circle cx="482.9" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-10 · A100 80GB · $0.80/GPU-hour</title></circle>
+<circle cx="514.4" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-11 · A100 80GB · $0.80/GPU-hour</title></circle>
+<circle cx="545.8" cy="94.8" r="3.5" fill="#aa5119"><title>2026-12-12 · A100 80GB · $0.80/GPU-hour</title></circle>
+<circle cx="577.3" cy="121.6" r="3.5" fill="#aa5119"><title>2026-12-13 · A100 80GB · $0.60/GPU-hour</title></circle>
+<circle cx="608.7" cy="135.0" r="3.5" fill="#aa5119"><title>2026-12-14 · A100 80GB · $0.50/GPU-hour</title></circle>
+<circle cx="640.2" cy="133.7" r="3.5" fill="#aa5119"><title>2026-12-15 · A100 80GB · $0.51/GPU-hour</title></circle>
+<circle cx="671.6" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-16 · A100 80GB · $0.270833/GPU-hour</title></circle>
+<circle cx="703.1" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-17 · A100 80GB · $0.270833/GPU-hour</title></circle>
+<circle cx="734.5" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-18 · A100 80GB · $0.270833/GPU-hour</title></circle>
+<circle cx="766.0" cy="165.7" r="3.5" fill="#aa5119"><title>2026-12-19 · A100 80GB · $0.270833/GPU-hour</title></circle>
 </g>
 <g data-gpu="RTX 4090">
-<path d="M74.0 174.1 L107.0 201.4 L139.9 201.5 L172.9 201.1 M238.8 186.4 L271.7 194.7 L304.7 176.9 L337.6 179.7 L370.6 179.7 L403.5 179.7 L436.5 179.7 L469.4 178.0 L502.4 178.0 L535.3 179.7 L568.3 176.9 L601.2 176.9 L634.2 176.9 L667.1 176.9 L700.1 183.2 L733.0 176.9 L766.0 176.9" fill="none" stroke="#007563" stroke-width="2.5" stroke-dasharray="2 4"/>
+<path d="M74.0 174.1 L105.5 201.4 L136.9 201.5 L168.4 201.1 M231.3 186.4 L262.7 194.7 L294.2 176.9 L325.6 179.7 L357.1 179.7 L388.5 179.7 L420.0 179.7 L451.5 178.0 L482.9 178.0 L514.4 179.7 L545.8 176.9 L577.3 176.9 L608.7 176.9 L640.2 176.9 L671.6 183.2 L703.1 176.9 L734.5 176.9 L766.0 176.9" fill="none" stroke="#007563" stroke-width="2.5" stroke-dasharray="2 4"/>
 <circle cx="74.0" cy="174.1" r="3.5" fill="#007563"><title>2026-11-27 · RTX 4090 · $0.208333/GPU-hour</title></circle>
-<circle cx="107.0" cy="201.4" r="3.5" fill="#007563"><title>2026-11-28 · RTX 4090 · $0.004167/GPU-hour</title></circle>
-<circle cx="139.9" cy="201.5" r="3.5" fill="#007563"><title>2026-11-29 · RTX 4090 · $0.003646/GPU-hour</title></circle>
-<circle cx="172.9" cy="201.1" r="3.5" fill="#007563"><title>2026-11-30 · RTX 4090 · $0.006458/GPU-hour</title></circle>
-<circle cx="238.8" cy="186.4" r="3.5" fill="#007563"><title>2026-12-02 · RTX 4090 · $0.116667/GPU-hour</title></circle>
-<circle cx="271.7" cy="194.7" r="3.5" fill="#007563"><title>2026-12-03 · RTX 4090 · $0.054167/GPU-hour</title></circle>
-<circle cx="304.7" cy="176.9" r="3.5" fill="#007563"><title>2026-12-04 · RTX 4090 · $0.1875/GPU-hour</title></circle>
-<circle cx="337.6" cy="179.7" r="3.5" fill="#007563"><title>2026-12-05 · RTX 4090 · $0.166667/GPU-hour</title></circle>
-<circle cx="370.6" cy="179.7" r="3.5" fill="#007563"><title>2026-12-06 · RTX 4090 · $0.166667/GPU-hour</title></circle>
-<circle cx="403.5" cy="179.7" r="3.5" fill="#007563"><title>2026-12-07 · RTX 4090 · $0.166667/GPU-hour</title></circle>
-<circle cx="436.5" cy="179.7" r="3.5" fill="#007563"><title>2026-12-08 · RTX 4090 · $0.166667/GPU-hour</title></circle>
-<circle cx="469.4" cy="178.0" r="3.5" fill="#007563"><title>2026-12-09 · RTX 4090 · $0.179167/GPU-hour</title></circle>
-<circle cx="502.4" cy="178.0" r="3.5" fill="#007563"><title>2026-12-10 · RTX 4090 · $0.179167/GPU-hour</title></circle>
-<circle cx="535.3" cy="179.7" r="3.5" fill="#007563"><title>2026-12-11 · RTX 4090 · $0.166667/GPU-hour</title></circle>
-<circle cx="568.3" cy="176.9" r="3.5" fill="#007563"><title>2026-12-12 · RTX 4090 · $0.187292/GPU-hour</title></circle>
-<circle cx="601.2" cy="176.9" r="3.5" fill="#007563"><title>2026-12-13 · RTX 4090 · $0.1875/GPU-hour</title></circle>
-<circle cx="634.2" cy="176.9" r="3.5" fill="#007563"><title>2026-12-14 · RTX 4090 · $0.1875/GPU-hour</title></circle>
-<circle cx="667.1" cy="176.9" r="3.5" fill="#007563"><title>2026-12-15 · RTX 4090 · $0.1875/GPU-hour</title></circle>
-<circle cx="700.1" cy="183.2" r="3.5" fill="#007563"><title>2026-12-16 · RTX 4090 · $0.14/GPU-hour</title></circle>
-<circle cx="733.0" cy="176.9" r="3.5" fill="#007563"><title>2026-12-17 · RTX 4090 · $0.1875/GPU-hour</title></circle>
-<circle cx="766.0" cy="176.9" r="3.5" fill="#007563"><title>2026-12-18 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="105.5" cy="201.4" r="3.5" fill="#007563"><title>2026-11-28 · RTX 4090 · $0.004167/GPU-hour</title></circle>
+<circle cx="136.9" cy="201.5" r="3.5" fill="#007563"><title>2026-11-29 · RTX 4090 · $0.003646/GPU-hour</title></circle>
+<circle cx="168.4" cy="201.1" r="3.5" fill="#007563"><title>2026-11-30 · RTX 4090 · $0.006458/GPU-hour</title></circle>
+<circle cx="231.3" cy="186.4" r="3.5" fill="#007563"><title>2026-12-02 · RTX 4090 · $0.116667/GPU-hour</title></circle>
+<circle cx="262.7" cy="194.7" r="3.5" fill="#007563"><title>2026-12-03 · RTX 4090 · $0.054167/GPU-hour</title></circle>
+<circle cx="294.2" cy="176.9" r="3.5" fill="#007563"><title>2026-12-04 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="325.6" cy="179.7" r="3.5" fill="#007563"><title>2026-12-05 · RTX 4090 · $0.166667/GPU-hour</title></circle>
+<circle cx="357.1" cy="179.7" r="3.5" fill="#007563"><title>2026-12-06 · RTX 4090 · $0.166667/GPU-hour</title></circle>
+<circle cx="388.5" cy="179.7" r="3.5" fill="#007563"><title>2026-12-07 · RTX 4090 · $0.166667/GPU-hour</title></circle>
+<circle cx="420.0" cy="179.7" r="3.5" fill="#007563"><title>2026-12-08 · RTX 4090 · $0.166667/GPU-hour</title></circle>
+<circle cx="451.5" cy="178.0" r="3.5" fill="#007563"><title>2026-12-09 · RTX 4090 · $0.179167/GPU-hour</title></circle>
+<circle cx="482.9" cy="178.0" r="3.5" fill="#007563"><title>2026-12-10 · RTX 4090 · $0.179167/GPU-hour</title></circle>
+<circle cx="514.4" cy="179.7" r="3.5" fill="#007563"><title>2026-12-11 · RTX 4090 · $0.166667/GPU-hour</title></circle>
+<circle cx="545.8" cy="176.9" r="3.5" fill="#007563"><title>2026-12-12 · RTX 4090 · $0.187292/GPU-hour</title></circle>
+<circle cx="577.3" cy="176.9" r="3.5" fill="#007563"><title>2026-12-13 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="608.7" cy="176.9" r="3.5" fill="#007563"><title>2026-12-14 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="640.2" cy="176.9" r="3.5" fill="#007563"><title>2026-12-15 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="671.6" cy="183.2" r="3.5" fill="#007563"><title>2026-12-16 · RTX 4090 · $0.14/GPU-hour</title></circle>
+<circle cx="703.1" cy="176.9" r="3.5" fill="#007563"><title>2026-12-17 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="734.5" cy="176.9" r="3.5" fill="#007563"><title>2026-12-18 · RTX 4090 · $0.1875/GPU-hour</title></circle>
+<circle cx="766.0" cy="176.9" r="3.5" fill="#007563"><title>2026-12-19 · RTX 4090 · $0.1875/GPU-hour</title></circle>
 </g>
 </g>
 </svg>
