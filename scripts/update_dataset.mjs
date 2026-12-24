@@ -40,15 +40,20 @@ function markdown(text) {
     .replace(/[\r\n]+/g, ' ').replace(/[\\|*_\x60[\]]/g, '\\$&');
 }
 
-const prices = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 6 });
-const usd = price => price < 0.000001 ? '$' + price : prices.format(price);
+const prices = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 });
+const usd = price => prices.format(price);
 
 export function renderGpuTable(rows) {
-  const lines = ['| GPU | VRAM | Lowest $/hr | Cheapest Provider | Live Offers |', '| --- | ---: | ---: | --- | --- |'];
+  const hasMedian = rows.some(row => row.median_usd_hr != null);
+  const lines = [
+    `| GPU | VRAM | Lowest $/hr |${hasMedian ? ' Median $/hr |' : ''} Cheapest Provider | Live Offers |`,
+    `| --- | ---: | ---: |${hasMedian ? ' ---: |' : ''} --- | --- |`,
+  ];
   for (const row of rows) {
     const slug = gpuSlug(row.gpu);
     const provider = `[${markdown(row.cheapest_provider)}](${row.cheapest_provider_url})`;
-    lines.push(`| ${markdown(row.gpu)} | ${row.vram_gb} GB | ${usd(row.cheapest_usd_hr)} | ${provider} | [Live offers](${origin}/gpu/${slug}#rental-offers) |`);
+    const median = hasMedian ? ` ${row.median_usd_hr == null ? '—' : usd(row.median_usd_hr)} |` : '';
+    lines.push(`| ${markdown(row.gpu)} | ${row.vram_gb} GB | ${usd(row.cheapest_usd_hr)} |${median} ${provider} | [Live offers](${origin}/gpu/${slug}#rental-offers) |`);
   }
   return lines.join('\n');
 }
@@ -83,7 +88,9 @@ export function updateReadmeMarkers(readme, summary) {
     end: markerLine(`<!-- END:${name} -->`),
     table,
   })).sort((a, b) => b.start - a.start);
-  lines[stampIndex] = stamp + ' Latest UTC snapshot: ' + summary.snapshot_date;
+  const count = summary.total_offers == null ? '' :
+    ' · ' + summary.total_offers.toLocaleString('en-US') + ' eligible offers in the latest sample';
+  lines[stampIndex] = stamp + ' Latest UTC snapshot: ' + summary.snapshot_date + count;
   let boundary = lines.length;
   for (const { start, end, table } of sections) {
     requireValue(start < end && end < boundary && (stampIndex < start || stampIndex > end),
