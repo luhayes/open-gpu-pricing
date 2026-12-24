@@ -80,6 +80,26 @@ test('both Markdown tables use the snapshot rates and canonical provider, GPU an
   assert.ok(model.includes('[Guide](https://picksignals.ai/run/test-model)'));
 });
 
+test('guide context stays separate from per-GPU rates and older incompatible winners are omitted', () => {
+  const payload = sample();
+  const guide = payload.model_guides[0];
+  Object.assign(guide, { mode: 'q4', price_unit: 'USD/instance-hour', multi_gpu: true,
+    spot: true, fees_extra: true, num_gpus: 4, host_id: 'secret' });
+  const validated = validatePayload(payload);
+  assert.match(renderModelTable(validated.model_guides), /Q4 .*A100 · multi-GPU · Spot · fees extra/);
+  assert.doesNotMatch(JSON.stringify(validated), /secret|num_gpus/);
+  for (const [field, invalid] of [['mode', 'unknown'], ['price_unit', 'USD/GPU-hour'], ['multi_gpu', 1], ['spot', 'yes']]) {
+    const row = { ...guide, [field]: invalid };
+    assert.throws(() => validatePayload({ ...payload, model_guides: [row] }), /Invalid/);
+  }
+  const legacy = sample();
+  for (const gpu of ['V100PCIE32GB', 'RTX 2060 SUPER', 'T4', 'GB10']) {
+    legacy.model_guides[0].recommended_gpu = gpu;
+    assert.deepEqual(validatePayload(legacy).model_guides, []);
+    assert.deepEqual(validatePayload(legacy).provider_min_rows, validated.provider_min_rows);
+  }
+});
+
 test('README replacement preserves surrounding Markdown and CRLF and is byte-idempotent', () => {
   const payload = sample();
   const expected = readme.replace('old GPU table', renderGpuTable(payload.gpu_summary))

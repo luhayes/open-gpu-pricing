@@ -339,20 +339,15 @@
   ],
   "model_guides": [
     {
-      "slug": "deepseek-r1-70b",
-      "name": "DeepSeek-R1-Distill-Llama-70B",
-      "min_vram_gb": 55,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.125,
-      "guide_url": "https://picksignals.ai/run/deepseek-r1-70b"
-    },
-    {
       "slug": "deepseek-r1-671b",
       "name": "DeepSeek-R1 671B",
       "min_vram_gb": 492,
       "recommended_gpu": "A100 SXM4",
       "cheapest_usd_hr": 10,
-      "guide_url": "https://picksignals.ai/run/deepseek-r1-671b"
+      "guide_url": "https://picksignals.ai/run/deepseek-r1-671b",
+      "mode": "q4",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": true
     },
     {
       "slug": "deepseek-v3",
@@ -360,23 +355,10 @@
       "min_vram_gb": 492,
       "recommended_gpu": "A100 SXM4",
       "cheapest_usd_hr": 10,
-      "guide_url": "https://picksignals.ai/run/deepseek-v3"
-    },
-    {
-      "slug": "qwen4-35b-a3b",
-      "name": "Qwen4-35B-A3B",
-      "min_vram_gb": 45,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.125,
-      "guide_url": "https://picksignals.ai/run/qwen4-35b-a3b"
-    },
-    {
-      "slug": "qwen3-8-27b",
-      "name": "Qwen3.8-27B",
-      "min_vram_gb": 25,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/qwen3-8-27b"
+      "guide_url": "https://picksignals.ai/run/deepseek-v3",
+      "mode": "q4",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": true
     },
     {
       "slug": "qwen3-5-9b",
@@ -384,47 +366,10 @@
       "min_vram_gb": 9,
       "recommended_gpu": "RTX 3060",
       "cheapest_usd_hr": 0.0365,
-      "guide_url": "https://picksignals.ai/run/qwen3-5-9b"
-    },
-    {
-      "slug": "qwen-2-5-72b",
-      "name": "Qwen2.5 72B Instruct",
-      "min_vram_gb": 56,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.125,
-      "guide_url": "https://picksignals.ai/run/qwen-2-5-72b"
-    },
-    {
-      "slug": "qwen-2-5-coder-32b",
-      "name": "Qwen2.5-Coder 32B Instruct",
-      "min_vram_gb": 28,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/qwen-2-5-coder-32b"
-    },
-    {
-      "slug": "qwen-3-32b",
-      "name": "Qwen3 32B",
-      "min_vram_gb": 28,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/qwen-3-32b"
-    },
-    {
-      "slug": "llama-3-3-70b",
-      "name": "Llama 3.3 70B Instruct",
-      "min_vram_gb": 55,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.125,
-      "guide_url": "https://picksignals.ai/run/llama-3-3-70b"
-    },
-    {
-      "slug": "llama-3-1-8b",
-      "name": "Llama 3.1 8B Instruct",
-      "min_vram_gb": 8,
-      "recommended_gpu": "RTX 2060 SUPER",
-      "cheapest_usd_hr": 0.0311,
-      "guide_url": "https://picksignals.ai/run/llama-3-1-8b"
+      "guide_url": "https://picksignals.ai/run/qwen3-5-9b",
+      "mode": "q4",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": false
     },
     {
       "slug": "llama-3-1-405b",
@@ -432,31 +377,10 @@
       "min_vram_gb": 300,
       "recommended_gpu": "A100 PCIE",
       "cheapest_usd_hr": 4.2701,
-      "guide_url": "https://picksignals.ai/run/llama-3-1-405b"
-    },
-    {
-      "slug": "mistral-large-2",
-      "name": "Mistral Large 2",
-      "min_vram_gb": 97,
-      "recommended_gpu": "V100SXM232GB",
-      "cheapest_usd_hr": 0.3542,
-      "guide_url": "https://picksignals.ai/run/mistral-large-2"
-    },
-    {
-      "slug": "gemma-3-27b",
-      "name": "Gemma 3 27B IT",
-      "min_vram_gb": 24,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/gemma-3-27b"
-    },
-    {
-      "slug": "gemma-4-26b-a4b-it",
-      "name": "Gemma 4 26B A4B IT",
-      "min_vram_gb": 23,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/gemma-4-26b-a4b-it"
+      "guide_url": "https://picksignals.ai/run/llama-3-1-405b",
+      "mode": "q4",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": true
     },
     {
       "slug": "flux-1-dev",
@@ -464,15 +388,10 @@
       "min_vram_gb": 16,
       "recommended_gpu": "RTX A4000",
       "cheapest_usd_hr": 0.0604,
-      "guide_url": "https://picksignals.ai/run/flux-1-dev"
-    },
-    {
-      "slug": "sdxl-comfyui",
-      "name": "SDXL in ComfyUI",
-      "min_vram_gb": 8,
-      "recommended_gpu": "RTX 2060 SUPER",
-      "cheapest_usd_hr": 0.0311,
-      "guide_url": "https://picksignals.ai/run/sdxl-comfyui"
+      "guide_url": "https://picksignals.ai/run/flux-1-dev",
+      "mode": "min",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": false
     },
     {
       "slug": "wan-2-1-14b",
@@ -480,7 +399,10 @@
       "min_vram_gb": 16,
       "recommended_gpu": "RTX A4000",
       "cheapest_usd_hr": 0.0604,
-      "guide_url": "https://picksignals.ai/run/wan-2-1-14b"
+      "guide_url": "https://picksignals.ai/run/wan-2-1-14b",
+      "mode": "min",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": false
     },
     {
       "slug": "hunyuan-video",
@@ -488,15 +410,10 @@
       "min_vram_gb": 45,
       "recommended_gpu": "L40",
       "cheapest_usd_hr": 0.33,
-      "guide_url": "https://picksignals.ai/run/hunyuan-video"
-    },
-    {
-      "slug": "flux-2-dev",
-      "name": "FLUX.2 [dev]",
-      "min_vram_gb": 24,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/flux-2-dev"
+      "guide_url": "https://picksignals.ai/run/hunyuan-video",
+      "mode": "min",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": false
     },
     {
       "slug": "qwen-image-2-1",
@@ -504,47 +421,10 @@
       "min_vram_gb": 12,
       "recommended_gpu": "RTX 3060",
       "cheapest_usd_hr": 0.0365,
-      "guide_url": "https://picksignals.ai/run/qwen-image-2-1"
-    },
-    {
-      "slug": "z-image-turbo",
-      "name": "Z-Image-Turbo",
-      "min_vram_gb": 8,
-      "recommended_gpu": "RTX 2060 SUPER",
-      "cheapest_usd_hr": 0.0311,
-      "guide_url": "https://picksignals.ai/run/z-image-turbo"
-    },
-    {
-      "slug": "minimax-h3",
-      "name": "MiniMax H3",
-      "min_vram_gb": 24,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/minimax-h3"
-    },
-    {
-      "slug": "wan-2-2-a14b",
-      "name": "Wan2.2 T2V-A14B",
-      "min_vram_gb": 24,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/wan-2-2-a14b"
-    },
-    {
-      "slug": "ltx-2-5",
-      "name": "LTX-2.5",
-      "min_vram_gb": 32,
-      "recommended_gpu": "V100PCIE32GB",
-      "cheapest_usd_hr": 0.0625,
-      "guide_url": "https://picksignals.ai/run/ltx-2-5"
-    },
-    {
-      "slug": "hunyuan-video-1-5",
-      "name": "HunyuanVideo 1.5",
-      "min_vram_gb": 14,
-      "recommended_gpu": "T4",
-      "cheapest_usd_hr": 0.0556,
-      "guide_url": "https://picksignals.ai/run/hunyuan-video-1-5"
+      "guide_url": "https://picksignals.ai/run/qwen-image-2-1",
+      "mode": "min",
+      "price_unit": "USD/instance-hour",
+      "multi_gpu": false
     }
   ],
   "total_offers": 3492

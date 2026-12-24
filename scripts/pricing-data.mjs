@@ -88,6 +88,7 @@ export function validatePayload(input) {
     result.min_usd_hr = rate(result.min_usd_hr);
     return result;
   });
+  // Older cached editions can contain unsupported winners. Retain independent GPU price data.
   const model_guides = input.model_guides.map((row, i) => {
     requireValue(typeof row?.slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.slug) &&
       nonempty(row.name) && positive(row.min_vram_gb) && nonempty(row.recommended_gpu) && positive(row.cheapest_usd_hr) &&
@@ -96,8 +97,20 @@ export function validatePayload(input) {
     // A whole instance must cost at least as much as one card. GPU counts stay private upstream.
     requireValue(!/^(?:cmp|p10[46]|gtx-?10\d\d)/.test(gpuKey(recommended_gpu)) &&
       meetsFloor(recommended_gpu, cheapest_usd_hr), 'Invalid recommendation for ' + slug);
-    return { slug, name, min_vram_gb, recommended_gpu, cheapest_usd_hr: rate(cheapest_usd_hr), guide_url };
-  });
+    const result = { slug, name, min_vram_gb, recommended_gpu, cheapest_usd_hr: rate(cheapest_usd_hr), guide_url };
+    if (['mode', 'price_unit', 'multi_gpu', 'spot', 'fees_extra'].some(field => Object.hasOwn(row, field))) {
+      requireValue(['q4', 'fp8', 'bf16', 'min', 'recommended'].includes(row.mode) &&
+        row.price_unit === 'USD/instance-hour' && typeof row.multi_gpu === 'boolean',
+        'Invalid recommendation context for ' + slug);
+      Object.assign(result, { mode: row.mode, price_unit: row.price_unit, multi_gpu: row.multi_gpu });
+      for (const field of ['spot', 'fees_extra']) {
+        if (!Object.hasOwn(row, field)) continue;
+        requireValue(typeof row[field] === 'boolean', 'Invalid ' + field + ' for ' + slug);
+        result[field] = row[field];
+      }
+    }
+    return result;
+  }).filter(row => !/^(?:v100|p100|t4(?:-|$)|rtx-?20\d\d|gb10(?:-|$))/.test(gpuKey(row.recommended_gpu)));
   const result = { schema_version, source, license, snapshot_date, gpu_summary, provider_min_rows, model_guides };
   if (Object.hasOwn(input, 'total_offers')) {
     const count = input.total_offers;
