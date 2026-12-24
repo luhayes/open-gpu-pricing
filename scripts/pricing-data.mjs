@@ -14,6 +14,38 @@ function validDate(value) {
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const positive = value => Number.isFinite(value) && value > 0;
 
+// These are safety limits, not price estimates. Match the daily collector's per-card units.
+const nominalVram = new Map(Object.entries({
+  'rtx-3090': 24, 'rtx-4090': 24, 'rtx-5090': 32, l40s: 48, 'a100-80gb': 80,
+  h100: 80, 'h100-nvl': 94, h200: 141, b200: 192,
+}));
+const floors = new Map(Object.entries({
+  'rtx-4090': 0.10, 'rtx-5090': 0.15, l40s: 0.25, 'a100-80gb': 0.45,
+  h100: 1, h200: 1.20, b200: 2, b300: 2,
+}));
+
+function gpuKey(gpu) {
+  return gpu.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    .replace(/^(?:nvidia-|geforce-|tesla-)+/, '').replace(/^a100-80-gb$/, 'a100-80gb');
+}
+
+function meetsFloor(gpu, price) {
+  const key = gpuKey(gpu);
+  const family = key.match(/^(h100|h200|b200|b300)/)?.[1] ?? key;
+  return price >= (floors.get(family) ?? 0);
+}
+
+function checkMemory(gpu, memory) {
+  const expected = nominalVram.get(gpuKey(gpu));
+  requireValue(!expected || memory === expected, 'Unexpected nominal VRAM for ' + gpu);
+}
+
+function rate(value) {
+  const rounded = Number(value.toFixed(4));
+  requireValue(positive(rounded), 'Price must remain positive at four decimal places');
+  return rounded;
+}
+
 function providerRow(row, label) {
   requireValue(validDate(row?.date) && nonempty(row.gpu) && nonempty(row.provider) &&
     positive(row.min_usd_hr), 'Invalid date, GPU, provider or price in ' + label);
@@ -38,11 +70,22 @@ export function validatePayload(input) {
       /^https:\/\/picksignals\.ai\/providers\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.cheapest_provider_url),
       'Invalid GPU summary at index ' + i);
     const { gpu, vram_gb, cheapest_usd_hr, cheapest_provider, cheapest_provider_url, providers_tracked } = row;
-    return { gpu, vram_gb, cheapest_usd_hr, cheapest_provider, cheapest_provider_url, providers_tracked };
+    checkMemory(gpu, vram_gb);
+    requireValue(meetsFloor(gpu, cheapest_usd_hr), 'GPU price below floor for ' + gpu);
+    const result = { gpu, vram_gb, cheapest_usd_hr: rate(cheapest_usd_hr), cheapest_provider, cheapest_provider_url, providers_tracked };
+    if (Object.hasOwn(row, 'median_usd_hr')) {
+      const median = row.median_usd_hr;
+      requireValue(median === null || (positive(median) && median >= cheapest_usd_hr), 'Invalid median for ' + gpu);
+      result.median_usd_hr = median === null ? null : rate(median);
+    }
+    return result;
   });
   const provider_min_rows = input.provider_min_rows.map((row, i) => {
     const result = providerRow(row, 'provider_min_rows[' + i + ']');
     requireValue(result.date === snapshot_date, 'Provider row date differs from snapshot_date');
+    if (Object.hasOwn(row, 'vram_gb')) checkMemory(result.gpu, row.vram_gb);
+    requireValue(meetsFloor(result.gpu, result.min_usd_hr), 'Provider price below floor for ' + result.gpu);
+    result.min_usd_hr = rate(result.min_usd_hr);
     return result;
   });
   const model_guides = input.model_guides.map((row, i) => {
@@ -50,9 +93,18 @@ export function validatePayload(input) {
       nonempty(row.name) && positive(row.min_vram_gb) && nonempty(row.recommended_gpu) && positive(row.cheapest_usd_hr) &&
       row.guide_url === origin + '/run/' + row.slug, 'Invalid model guide at index ' + i);
     const { slug, name, min_vram_gb, recommended_gpu, cheapest_usd_hr, guide_url } = row;
-    return { slug, name, min_vram_gb, recommended_gpu, cheapest_usd_hr, guide_url };
+    // A whole instance must cost at least as much as one card. GPU counts stay private upstream.
+    requireValue(!/^(?:cmp|p10[46]|gtx-?10\d\d)/.test(gpuKey(recommended_gpu)) &&
+      meetsFloor(recommended_gpu, cheapest_usd_hr), 'Invalid recommendation for ' + slug);
+    return { slug, name, min_vram_gb, recommended_gpu, cheapest_usd_hr: rate(cheapest_usd_hr), guide_url };
   });
-  return { schema_version, source, license, snapshot_date, gpu_summary, provider_min_rows, model_guides };
+  const result = { schema_version, source, license, snapshot_date, gpu_summary, provider_min_rows, model_guides };
+  if (Object.hasOwn(input, 'total_offers')) {
+    const count = input.total_offers;
+    requireValue(count === null || (Number.isSafeInteger(count) && count > 0), 'Invalid total_offers');
+    result.total_offers = count;
+  }
+  return result;
 }
 
 // Parse whole records, including quoted fields with embedded line breaks.
@@ -94,11 +146,14 @@ export function parseHistory(csv) {
   const header = records.shift();
   requireValue(header && header.length === columns.length && header.every((name, i) => name === columns[i]),
     'Unexpected history CSV header');
-  return records.map((values, i) => {
+  const rows = records.map((values, i) => {
     requireValue(values.length === columns.length, 'Wrong number of history CSV columns at record ' + (i + 2));
     const [date, gpu, provider, price] = values;
     return providerRow({ date, gpu, provider, min_usd_hr: Number(price) }, 'history record ' + (i + 2));
   });
+  // Legacy history has no VRAM or offer distribution. Only remove provably below-floor prices.
+  return rows.filter(row => meetsFloor(row.gpu, row.min_usd_hr))
+    .map(row => ({ ...row, min_usd_hr: rate(row.min_usd_hr) }));
 }
 
 export function gpuSlug(gpu) {

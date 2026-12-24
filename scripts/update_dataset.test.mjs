@@ -251,3 +251,74 @@ test('CLI accepts SUMMARY_URL, emits the UTC edition for Actions and exits 1 on 
   assert.deepEqual(await contents(directory), before);
   assert.equal(await readFile(output, 'utf8'), 'snapshot_date=2026-01-10\n');
 });
+
+test('impossible metadata or a below-floor rate aborts publication before changing any files', async t => {
+  const directory = await workspace(t);
+  await updateDataset({ directory, url: dataUrl(sample()) });
+  const before = await contents(directory);
+  for (const [vram_gb, price, providerPrice] of [
+    [80, .026042, .026042], [80, .35, .35], [24, .026042, .026042], [24, .35, .099999],
+  ]) {
+    const input = sample('2026-01-11');
+    Object.assign(input.gpu_summary[0], { gpu: 'RTX 4090', vram_gb, cheapest_usd_hr: price });
+    Object.assign(input.provider_min_rows[0], { gpu: 'RTX 4090', min_usd_hr: providerPrice });
+    await assert.rejects(updateDataset({ directory, url: dataUrl(input) }), /VRAM|below floor/);
+    assert.deepEqual(await contents(directory), before);
+  }
+  for (const [gpu, vram_gb] of [['L40S', 45], ['H100', 94], ['RTX 5090', 24], ['A100 80GB', 40]]) {
+    const input = sample();
+    Object.assign(input.gpu_summary[0], { gpu, vram_gb });
+    assert.throws(() => validatePayload(input), /VRAM/);
+  }
+});
+
+test('history removes only sub-floor observations before rounding and keeps all four columns', async t => {
+  const directory = await workspace(t);
+  const day = '2026-01-09';
+  const records = [['RTX 4090', .10], ['RTX 5090', .15], ['A100 80GB', .45], ['L40S', .25],
+    ['H100', 1], ['H200', 1.2], ['B200', 2], ['B300 SXM6', 2]];
+  const old = records.flatMap(([gpu, floor]) => [
+    [day, gpu, 'Below', floor - .000001], [day, gpu, 'Valid', floor],
+  ]);
+  old.push([day, 'RTX 4090', 'Clore.ai', .026042], [day, 'RTX 3090', 'Lium', '0.13999999999999999']);
+  await writeFile(join(directory, historyPath), header + old.map(formatCsvRow).join('\r\n') + '\r\n');
+  const url = dataUrl(sample());
+  await updateDataset({ directory, url });
+  const [, , , history, svg] = await contents(directory);
+  assert.ok(history.startsWith(header));
+  assert.equal(history.trimEnd().split('\r\n').length, records.length + 3);
+  assert.ok(history.includes(day + ',RTX 3090,Lium,0.14\r\n'));
+  for (const [gpu, floor] of records) assert.ok(history.includes([day, gpu, 'Valid', floor].join(',') + '\r\n'));
+  assert.doesNotMatch(history, /Below|Clore.ai|13999999/);
+  assert.doesNotMatch(svg, /0\.026/);
+  assert.equal((await updateDataset({ directory, url })).filesChanged, 0);
+});
+
+test('an extended edition renders optional medians and counts while preserving the original schema', () => {
+  const input = sample();
+  assert.doesNotMatch(renderGpuTable(input.gpu_summary), /Median/);
+  input.gpu_summary[0].median_usd_hr = 1.432187;
+  input.total_offers = 4123;
+  input.model_guides[0].cheapest_usd_hr = 2.123456;
+  const result = validatePayload(input);
+  assert.equal(result.gpu_summary[0].median_usd_hr, 1.4322);
+  assert.equal(result.model_guides[0].cheapest_usd_hr, 2.1235);
+  const text = updateReadmeMarkers(readme, result);
+  assert.ok(text.includes('Lowest $/hr | Median $/hr |'));
+  assert.ok(text.includes('$1.25 | $1.4322 |'));
+  assert.ok(text.includes('4,123 eligible offers'));
+  assert.equal(updateReadmeMarkers(text, result), text);
+  assert.throws(() => validatePayload({ ...input, total_offers: -1 }), /total_offers/);
+  input.gpu_summary[0].median_usd_hr = .50;
+  assert.throws(() => validatePayload(input), /median/);
+  input.gpu_summary[0].median_usd_hr = null;
+  assert.doesNotMatch(renderGpuTable(validatePayload(input).gpu_summary), /Median/);
+});
+
+test('rejects mining, GTX 10-series and below-floor B300 recommendations', () => {
+  for (const gpu of ['CMP 170HX', 'P104100', 'P106-100', 'GTX 1060 6GB', 'GeForce GTX 1070', 'B300 SXM6']) {
+    const input = sample();
+    Object.assign(input.model_guides[0], { recommended_gpu: gpu, cheapest_usd_hr: .291667 });
+    assert.throws(() => validatePayload(input), /recommendation/);
+  }
+});
