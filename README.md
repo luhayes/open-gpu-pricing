@@ -49,37 +49,19 @@ The GPU column shows which of [H100](https://picksignals.ai/gpu/h100), [H200](ht
 
 ## AI model guides
 
-Each estimate is the hourly price of the cheapest **whole instance** that met the model's memory and hardware requirements during the same day. The GPU column identifies the card in that instance. Follow the guide for precision settings and multi-GPU requirements.
+Each estimate covers a **whole instance** at the indicated precision or memory tier. Multi-GPU rentals require the full configuration. Spot capacity can be interrupted, and providers may charge additional fees. Older editions may lack these labels. If no qualifying rental was recorded, the model is omitted.
 
 <!-- START:MODEL_TABLE -->
-| Model | Min VRAM | Cheapest GPU | Est. $/hr | Guide |
+| Model | Min VRAM | GPU configuration | Est. $/instance·hr | Guide |
 | --- | ---: | --- | ---: | --- |
-| DeepSeek-R1-Distill-Llama-70B | 55 GB | V100PCIE32GB | $0.125 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
-| DeepSeek-R1 671B | 492 GB | A100 SXM4 | $10.00 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
-| DeepSeek-V3 | 492 GB | A100 SXM4 | $10.00 | [Guide](https://picksignals.ai/run/deepseek-v3) |
-| Qwen4-35B-A3B | 45 GB | V100PCIE32GB | $0.125 | [Guide](https://picksignals.ai/run/qwen4-35b-a3b) |
-| Qwen3.8-27B | 25 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/qwen3-8-27b) |
-| Qwen3.5-9B | 9 GB | RTX 3060 | $0.0365 | [Guide](https://picksignals.ai/run/qwen3-5-9b) |
-| Qwen2.5 72B Instruct | 56 GB | V100PCIE32GB | $0.125 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
-| Qwen2.5-Coder 32B Instruct | 28 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
-| Qwen3 32B | 28 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
-| Llama 3.3 70B Instruct | 55 GB | V100PCIE32GB | $0.125 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
-| Llama 3.1 8B Instruct | 8 GB | RTX 2060 SUPER | $0.0311 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
-| Llama 3.1 405B Instruct | 300 GB | A100 PCIE | $4.2701 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
-| Mistral Large 2 | 97 GB | V100SXM232GB | $0.3542 | [Guide](https://picksignals.ai/run/mistral-large-2) |
-| Gemma 3 27B IT | 24 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/gemma-3-27b) |
-| Gemma 4 26B A4B IT | 23 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/gemma-4-26b-a4b-it) |
-| FLUX.1 \[dev\] | 16 GB | RTX A4000 | $0.0604 | [Guide](https://picksignals.ai/run/flux-1-dev) |
-| SDXL in ComfyUI | 8 GB | RTX 2060 SUPER | $0.0311 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
-| Wan2.1 T2V-14B | 16 GB | RTX A4000 | $0.0604 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
-| HunyuanVideo | 45 GB | L40 | $0.33 | [Guide](https://picksignals.ai/run/hunyuan-video) |
-| FLUX.2 \[dev\] | 24 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/flux-2-dev) |
-| Qwen-Image 2.1 | 12 GB | RTX 3060 | $0.0365 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
-| Z-Image-Turbo | 8 GB | RTX 2060 SUPER | $0.0311 | [Guide](https://picksignals.ai/run/z-image-turbo) |
-| MiniMax H3 | 24 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/minimax-h3) |
-| Wan2.2 T2V-A14B | 24 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
-| LTX-2.5 | 32 GB | V100PCIE32GB | $0.0625 | [Guide](https://picksignals.ai/run/ltx-2-5) |
-| HunyuanVideo 1.5 | 14 GB | T4 | $0.0556 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
+| DeepSeek-R1 671B · Q4 | 492 GB | A100 SXM4 · multi-GPU | $10.00 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
+| DeepSeek-V3 · Q4 | 492 GB | A100 SXM4 · multi-GPU | $10.00 | [Guide](https://picksignals.ai/run/deepseek-v3) |
+| Qwen3.5-9B · Q4 | 9 GB | RTX 3060 · single GPU | $0.0365 | [Guide](https://picksignals.ai/run/qwen3-5-9b) |
+| Llama 3.1 405B Instruct · Q4 | 300 GB | A100 PCIE · multi-GPU | $4.2701 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
+| FLUX.1 \[dev\] · MIN | 16 GB | RTX A4000 · single GPU | $0.0604 | [Guide](https://picksignals.ai/run/flux-1-dev) |
+| Wan2.1 T2V-14B · MIN | 16 GB | RTX A4000 · single GPU | $0.0604 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
+| HunyuanVideo · MIN | 45 GB | L40 · single GPU | $0.33 | [Guide](https://picksignals.ai/run/hunyuan-video) |
+| Qwen-Image 2.1 · MIN | 12 GB | RTX 3060 · single GPU | $0.0365 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
 <!-- END:MODEL_TABLE -->
 
 ## Data files

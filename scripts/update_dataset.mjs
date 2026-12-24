@@ -59,9 +59,12 @@ export function renderGpuTable(rows) {
 }
 
 export function renderModelTable(rows) {
-  const lines = ['| Model | Min VRAM | Cheapest GPU | Est. $/hr | Guide |', '| --- | ---: | --- | ---: | --- |'];
+  const lines = ['| Model | Min VRAM | GPU configuration | Est. $/instance·hr | Guide |', '| --- | ---: | --- | ---: | --- |'];
   for (const row of rows) {
-    lines.push(`| ${markdown(row.name)} | ${row.min_vram_gb} GB | ${markdown(row.recommended_gpu)} | ${usd(row.cheapest_usd_hr)} | [Guide](${row.guide_url}) |`);
+    const mode = row.mode ? ' · ' + row.mode.toUpperCase() : '';
+    const conditions = [markdown(row.recommended_gpu), row.multi_gpu === undefined ? '' : row.multi_gpu ? 'multi-GPU' : 'single GPU',
+      row.spot && 'Spot', row.fees_extra && 'fees extra'].filter(Boolean).join(' · ');
+    lines.push(`| ${markdown(row.name)}${mode} | ${row.min_vram_gb} GB | ${conditions} | ${usd(row.cheapest_usd_hr)} | [Guide](${row.guide_url}) |`);
   }
   return lines.join('\n');
 }
