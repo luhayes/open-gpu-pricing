@@ -16,6 +16,18 @@ The server waits for a client on standard input. Press Ctrl+C to stop a manual r
 
 ## Connect a client
 
+### Codex
+
+With Node.js 22 or later and the [Codex CLI](https://developers.openai.com/codex/mcp/) installed, run this once in your terminal.
+
+```sh
+codex mcp add picksignals -- npx -y picksignals-mcp
+```
+
+Run `codex mcp list` to check that `picksignals` is enabled. Codex saves the entry in `~/.codex/config.toml` and starts the server for you.
+
+### Cursor, Claude Code, Claude Desktop and Windsurf
+
 Let your client start the server. If you already have an `mcpServers` object, add just the `picksignals` entry alongside your other servers.
 
 ```json
