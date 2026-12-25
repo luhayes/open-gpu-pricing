@@ -77,6 +77,8 @@ The last command waits for MCP messages on stdin. For a client to launch that bu
 
 Live queries accept one of RTX 3090, RTX 4090, RTX 5090, L40S, A100 80GB, H100 80GB, H200 or B200. Choose 1, 2, 4 or 8 GPUs per instance (default 1) and either `on_demand` (default) or `spot`. Results show up to three distinct providers. Check `variant` before comparing PCIe and SXM machines.
 
+All four tools report USD rates to at most four decimal places. Halfway values round up. A UTC daily low can be cheaper than the latest available offer. For a multi-GPU rental, use the quoted instance price for budgeting because the per-GPU rate is rounded independently.
+
 For daily queries, GPU names and live-page slugs match regardless of case, spaces or hyphens. Price searches also accept a substring. The archive labels the 80 GB A100 as `A100 80GB` and its live page uses `/gpu/a100`. Provider filters accept the display name, dataset name or directory slug.
 
 The dataset records VRAM for the configuration that supplied the model’s overall daily low. Another provider’s minimum can have a different configuration, so its `vram_gb` is `null` when unreported. A VRAM filter includes only quotes with qualifying reported memory. Historical gaps stay empty. `change_pct` compares the first and last observations in the window and is `null` for fewer than two observed days.

@@ -1,10 +1,11 @@
+import { priceLabel } from './pricing-data.mjs';
+
 const dayMs = 86_400_000;
 const series = [
   { name: 'H100', color: '#2059a3', dash: 'none' },
   { name: 'A100 80GB', color: '#aa5119', dash: '8 4' },
   { name: 'RTX 4090', color: '#007563', dash: '2 4' },
 ];
-const priceLabel = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 6 });
 
 /** Use UTC calendar days, including gaps. Multiple providers on one day contribute one minimum per GPU. */
 export function renderGpuTrends(history) {

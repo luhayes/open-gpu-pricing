@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderGpuTrends } from './gpu_trends.mjs';
 import { renderProviderTable } from './provider_reference.mjs';
-import { columns, gpuSlug, origin, parseHistory, requireValue, validatePayload } from './pricing-data.mjs';
+import { columns, gpuSlug, origin, parseHistory, priceLabel, requireValue, validatePayload } from './pricing-data.mjs';
 
 export { validatePayload };
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -40,8 +40,7 @@ function markdown(text) {
     .replace(/[\r\n]+/g, ' ').replace(/[\\|*_\x60[\]]/g, '\\$&');
 }
 
-const prices = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 4 });
-const usd = price => prices.format(price);
+const usd = price => priceLabel.format(price);
 
 export function renderGpuTable(rows) {
   const hasMedian = rows.some(row => row.median_usd_hr != null);

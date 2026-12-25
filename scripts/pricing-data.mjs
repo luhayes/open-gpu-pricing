@@ -1,6 +1,12 @@
 export const origin = 'https://picksignals.ai';
 export const columns = ['date', 'gpu', 'provider', 'min_usd_hr'];
 
+// Match the site and pricing API at decimal ties (0.18125 → 0.1813).
+const precision = { maximumFractionDigits: 4 };
+const decimal = new Intl.NumberFormat('en-US', { ...precision, useGrouping: false });
+export const roundPrice = value => Number(decimal.format(value));
+export const priceLabel = new Intl.NumberFormat('en-US', { ...precision, style: 'currency', currency: 'USD' });
+
 export function requireValue(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -40,8 +46,8 @@ function checkMemory(gpu, memory) {
   requireValue(!expected || memory === expected, 'Unexpected nominal VRAM for ' + gpu);
 }
 
-function rate(value) {
-  const rounded = Number(value.toFixed(4));
+export function rate(value) {
+  const rounded = roundPrice(value);
   requireValue(positive(rounded), 'Price must remain positive at four decimal places');
   return rounded;
 }

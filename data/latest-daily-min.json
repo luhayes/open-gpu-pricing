@@ -61,7 +61,7 @@
     {
       "gpu": "H200",
       "vram_gb": 141,
-      "cheapest_usd_hr": 1.9512,
+      "cheapest_usd_hr": 1.9513,
       "cheapest_provider": "Spheron",
       "cheapest_provider_url": "https://picksignals.ai/providers/spheron",
       "providers_tracked": 5,
@@ -82,7 +82,7 @@
       "date": "2026-12-24",
       "gpu": "RTX 3090",
       "provider": "Vast.ai",
-      "min_usd_hr": 0.1344
+      "min_usd_hr": 0.1345
     },
     {
       "date": "2026-12-24",
@@ -316,7 +316,7 @@
       "date": "2026-12-24",
       "gpu": "H200",
       "provider": "Spheron",
-      "min_usd_hr": 1.9512
+      "min_usd_hr": 1.9513
     },
     {
       "date": "2026-12-24",

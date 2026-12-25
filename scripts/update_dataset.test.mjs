@@ -57,6 +57,25 @@ test('CSV escapes commas, double quotes and embedded CR/LF', () => {
   assert.equal(formatCsvRow(['simple', 'Cloud, Inc.', 'a"b', 'a\r\nb', 0.125, '']), 'simple,"Cloud, Inc.","a""b","a\r\nb",0.125,');
 });
 
+test('decimal half prices match across JSON, CSV history, Markdown and SVG without replacing earlier lows', async t => {
+  const directory = await workspace(t);
+  const input = sample('2026-12-25', .18125);
+  Object.assign(input.gpu_summary[0], { gpu: 'RTX 4090', vram_gb: 24, median_usd_hr: .18125 });
+  input.provider_min_rows[0].gpu = 'RTX 4090';
+  Object.assign(input.model_guides[0], { recommended_gpu: 'RTX 4090', cheapest_usd_hr: .18125 });
+  await writeFile(join(directory, historyPath), header + '2026-12-24,RTX 4090,Clore.ai,0.175\r\n');
+  await updateDataset({ directory, url: dataUrl(input) });
+  const [markdown, json, csv, history, svg] = await contents(directory);
+  const result = JSON.parse(json);
+  assert.equal(result.gpu_summary[0].cheapest_usd_hr, .1813);
+  assert.equal(result.gpu_summary[0].median_usd_hr, .1813);
+  assert.equal(result.provider_min_rows[0].min_usd_hr, .1813);
+  assert.equal(result.model_guides[0].cheapest_usd_hr, .1813);
+  for (const file of [markdown, csv, history, svg]) assert.match(file, /0\.1813/);
+  assert.match(history, /2026-12-24,RTX 4090,Clore\.ai,0\.175\r\n/);
+  assert.equal((await updateDataset({ directory, url: dataUrl(input) })).filesChanged, 0);
+});
+
 test('history upserts composite keys and sorts by date, GPU and provider', () => {
   const row = (date, gpu, provider, min_usd_hr = 1) => ({ date, gpu, provider, min_usd_hr });
   const a = row('2026-01-10', 'A100', 'Z'), b = row('2026-01-10', 'H100', 'A');

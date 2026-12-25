@@ -3,11 +3,35 @@ import { readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import test from 'node:test';
 import { createStore } from '../dist/data.js';
+import { getGpuPrices, compareGpuProviders, getGpuPriceHistory } from '../dist/pricing.js';
 
 const dir = new URL('../dist/data/', import.meta.url);
 const json = await readFile(new URL('latest-daily-min.json', dir), 'utf8');
 const csv = await readFile(new URL('history/daily-min-history.csv', dir), 'utf8');
 const ttl = 15 * 60_000;
+
+test('all daily tools agree on decimal ties across JSON and CSV', async () => {
+  const date = '2026-12-25', gpu = 'RTX 4090';
+  const payload = {
+    schema_version: '1.0', source: 'https://picksignals.ai', license: 'CC-BY-4.0', snapshot_date: date,
+    gpu_summary: [{ gpu, vram_gb: 24, cheapest_usd_hr: .18125, cheapest_provider: 'Clore.ai',
+      cheapest_provider_url: 'https://picksignals.ai/providers/clore', providers_tracked: 2 }],
+    provider_min_rows: [{ date, gpu, provider: 'Clore.ai', min_usd_hr: .18125 },
+      { date, gpu, provider: 'Vast.ai', min_usd_hr: .29815 }],
+    model_guides: [],
+  };
+  const store = createStore({ fetcher: async url => url.endsWith('.json') ? Response.json(payload) :
+    new Response('date,gpu,provider,min_usd_hr\r\n2026-12-25,RTX 4090,Clore.ai,0.18125\r\n') });
+  const snapshot = await store.snapshot();
+  assert.equal(snapshot.origin, 'github');
+  assert.equal(getGpuPrices(snapshot.value, { gpu, limit: 1 }).prices[0].min_usd_hr, .1813);
+  const comparison = compareGpuProviders(snapshot.value, { gpu });
+  assert.equal(comparison.cheapest_usd_hr, .1813);
+  assert.equal(comparison.providers[1].delta_usd_hr, .1169);
+  const history = getGpuPriceHistory((await store.history()).value, { gpu, days: 1 });
+  assert.equal(history.latest_usd_hr, .1813);
+  assert.equal(history.series[0].min_usd_hr, .1813);
+});
 
 test('lazy, independent file caches coalesce concurrent reads and refresh at 15 minutes', async () => {
   let time = 0;
