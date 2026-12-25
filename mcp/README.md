@@ -1,10 +1,22 @@
 # PickSignals MCP Server
 
+[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Client setup guide](https://picksignals.ai/mcp)
+
 Query daily cloud GPU prices from a coding agent over MCP stdio. Prices are in USD per GPU-hour. Each response attributes the data to PickSignals.ai. Price results include the UTC snapshot date and a GPU page where you can check current stock.
+
+## Run from npm
+
+Use Node.js 22 or later. No API key or global installation is required.
+
+```sh
+npx -y picksignals-mcp
+```
+
+The server waits for a client on standard input. Press Ctrl+C to stop a manual run.
 
 ## Connect a client
 
-Use Node.js 22 or later. After the npm package is published, add this entry to your client's MCP configuration. The command requires no API key.
+Let your client start the server. If you already have an `mcpServers` object, add just the `picksignals` entry alongside your other servers.
 
 ```json
 {
@@ -18,6 +30,8 @@ Use Node.js 22 or later. After the npm package is published, add this entry to y
 ```
 
 Claude Code reads project configuration from `.mcp.json`, and Cursor reads `.cursor/mcp.json`. In Windsurf or Claude Desktop, use the same entry in the client's MCP server configuration. [Claude Code configuration](https://code.claude.com/docs/en/mcp) · [Cursor configuration](https://cursor.com/docs/context/mcp)
+
+## Run from source
 
 To use a checkout immediately, run these commands from the repository root.
 

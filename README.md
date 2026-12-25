@@ -1,5 +1,7 @@
 # Open Cloud GPU Pricing Dataset
 
+[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Install the MCP server](#picksignals-mcp-server-claude-code--cursor) · [PickSignals setup guide](https://picksignals.ai/mcp)
+
 > This dataset updates daily for benchmarks and research. [PickSignals.ai](https://picksignals.ai) checks live availability every 15 minutes and provides 7-day price trends and price-drop email alerts.
 
 <!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-24 · 4,174 eligible offers in the latest sample
@@ -98,7 +100,13 @@ GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily
 
 Ask your agent for the cheapest GPU with the memory you need, compare H100 rates by provider, or look up a GPU’s daily price history. The read-only server returns dated USD-per-GPU-hour prices and links to live stock on PickSignals.ai.
 
-After npm publication, add this to your client’s MCP configuration (Node.js 22+).
+With Node.js 22 or later, run [picksignals-mcp from npm](https://www.npmjs.com/package/picksignals-mcp) without a global install or an API key.
+
+```sh
+npx -y picksignals-mcp
+```
+
+The server waits for MCP messages on standard input. For normal use, let your client launch it. Add this entry to your MCP configuration, keeping any existing servers.
 
 ```json
 {
@@ -108,7 +116,9 @@ After npm publication, add this to your client’s MCP configuration (Node.js 22
 }
 ```
 
-To use the server from a checkout, build it with `npm ci --prefix mcp && npm run build --prefix mcp` and launch `node mcp/dist/index.js`. [Configuration, tools and offline behavior](mcp/README.md)
+Try asking “How has the daily low for an H100 changed over the last 14 days?”
+
+[Client setup guide](https://picksignals.ai/mcp) · [Tools, offline behavior and local builds](mcp/README.md)
 
 ## Usage
 
