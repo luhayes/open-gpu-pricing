@@ -5,10 +5,12 @@ import { CallToolRequestSchema, ListToolsRequestSchema, ToolSchema } from '@mode
 import { z } from 'zod';
 import metadata from '../package.json' with { type: 'json' };
 import { origin } from '../../scripts/pricing-data.mjs';
+import { createLiveStore, liveInput } from './live.js';
 import { createStore } from './data.js';
 import { pricesInput, compareInput, historyInput, getGpuPrices, compareGpuProviders, getGpuPriceHistory } from './pricing.js';
 
 const store = createStore();
+const livePrices = createLiveStore();
 
 function tool<S extends z.ZodObject>(
   name: string, description: string, schema: S, run: (args: z.output<S>) => Promise<Record<string, unknown>>,
@@ -21,6 +23,7 @@ function tool<S extends z.ZodObject>(
 }
 
 const tools = [
+  tool('get_live_gpu_prices', 'Check stock at the last 15-minute scan for one GPU configuration. Up to three distinct providers, with per-GPU and whole-instance USD/hour, fee flags and check times. No confirmed offers does not prove sold out.', liveInput, livePrices),
   tool('get_gpu_prices', 'Find the lowest observed daily rate per matching GPU, optionally at a given provider. VRAM is reported for the winning configuration when known.', pricesInput, async args => {
     const snapshot = await store.snapshot();
     return { data_origin: snapshot.origin, ...getGpuPrices(snapshot.value, args) };
@@ -37,7 +40,7 @@ const tools = [
 
 const server = new Server({ name: 'picksignals', title: 'PickSignals GPU pricing', version: metadata.version, websiteUrl: origin }, {
   capabilities: { tools: {} },
-  instructions: 'Prices are daily observations in USD per GPU-hour. Cite PickSignals.ai with the snapshot date and use the returned live_url to check current availability.',
+  instructions: 'For current availability use get_live_gpu_prices and cite the check time. The other tools report UTC daily observations only. Cite PickSignals.ai and the returned live_url. Verify stock before renting.',
 });
 server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: tools.map(t => t.definition) }));
 server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {

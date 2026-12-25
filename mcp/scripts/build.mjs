@@ -7,7 +7,7 @@ const repo = new URL('../../', import.meta.url);
 await rm(out, { recursive: true, force: true });
 await build({
   absWorkingDir: fileURLToPath(new URL('../', import.meta.url)),
-  entryPoints: ['src/index.ts', 'src/data.ts', 'src/pricing.ts'],
+  entryPoints: ['src/index.ts', 'src/data.ts', 'src/pricing.ts', 'src/live.ts'],
   outdir: 'dist', platform: 'node', target: 'node22', format: 'esm',
   bundle: true, packages: 'external', splitting: true,
 });

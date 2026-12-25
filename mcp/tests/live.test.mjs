@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createLiveStore, liveInput } from '../dist/live.js';
+
+const start = Date.parse('2026-12-25T12:00:00Z');
+const iso = ms => new Date(start + ms).toISOString();
+const args = liveInput.parse({ gpu: 'H100' });
+const quote = { variant: 'h100-sxm5', provider: 'Vast.ai', fees_extra: false,
+  usd_per_gpu_hr: 2, instance_usd_hr: 2, checked_at: iso(0) };
+const result = { gpu: 'h100', gpu_count: 1, vram_gb: 80, rental_type: 'on_demand',
+  pricing_source: 'live_api', as_of: iso(0), expires_at: iso(45 * 60000),
+  availability: 'in_stock_at_last_check', quotes: [quote] };
+
+test('live schema permits one supported GPU and an exact count and rental type', () => {
+  for (const gpu of ['rtx-3090', 'RTX 4090', 'RTX5090', 'a100-80gb', 'H100 80 GB', 'h200', 'b200', 'L40S']) {
+    assert.equal(liveInput.parse({ gpu }).gpu_count, 1);
+  }
+  for (const params of [{}, { gpu: 'h' }, { gpu: 'A100 40GB' }, { gpu: 'H100 NVL' }, { gpu: ['h100'] },
+    { gpu: 'h100', gpu_count: 3 }, { gpu: 'h100', rental_type: 'all' }, { gpu: 'h100', limit: 50 }]) {
+    assert.equal(liveInput.safeParse(params).success, false);
+  }
+});
+
+test('fixed origin and attribution, concurrent requests coalesce, separate caches expire after 60 seconds', async () => {
+  let time = start;
+  const calls = [];
+  const read = createLiveStore({ now: () => time, fetcher: async (url, init) => {
+    assert.equal(init.headers['X-PickSignals-Client'], 'picksignals-mcp');
+    assert.equal(init.redirect, 'error');
+    calls.push(url);
+    return Response.json(url.endsWith('spot') ? { ...result, gpu_count: 4, rental_type: 'spot',
+      availability: 'no_confirmed_offers', quotes: [] } : result);
+  } });
+  const [a, b] = await Promise.all([read(args), read({ ...args, gpu: 'h100 80gb' })]);
+  assert.deepEqual(a, b);
+  assert.equal(calls[0], 'https://picksignals.ai/api/live-gpu-prices?gpu=h100&gpu_count=1&rental_type=on_demand');
+  assert.equal(a.live_url, 'https://picksignals.ai/gpu/h100?utm_source=mcp');
+  assert.equal(a.data_origin, 'picksignals_live');
+  time += 59999;
+  await read(args);
+  assert.equal(calls.length, 1);
+  const spot = await read({ ...args, gpu_count: 4, rental_type: 'spot' });
+  assert.deepEqual(spot.quotes, []);
+  time++;
+  await read(args);
+  assert.equal(calls.length, 3);
+});
+
+test('expiry applies inside local TTL, no reuse after errors, 429 backs off across GPU queries', async () => {
+  let now = start, hits = 0;
+  const read = createLiveStore({ now: () => now, fetcher: async () => ++hits === 1
+    ? Response.json({ ...result, expires_at: iso(1000) }) : new Response(null, { status: 429 }) });
+  await read(args);
+  now += 1000;
+  await assert.rejects(read(args), /limit/);
+  await assert.rejects(read({ ...args, gpu: 'l40s' }), /limit/);
+  assert.equal(hits, 2);
+  now += 60000;
+  await assert.rejects(read(args), /limit/);
+  assert.equal(hits, 3);
+});
+
+test('stale, malformed, excessive, mismatched and private data are never forwarded', async () => {
+  for (const change of [{ gpu: 'b200' }, { vram_gb: 94 }, { rental_type: 'spot' }, { gpu_count: 8 },
+    { expires_at: iso(0) }, { as_of: iso(61000) }, { pricing_source: 'published_rate' },
+    { quotes: [] }, { quotes: [quote, quote] }, { quotes: Array(4).fill(quote) },
+    { quotes: [{ ...quote, checked_at: iso(-2700000) }] }, { quotes: [{ ...quote, instance_usd_hr: 8 }] },
+    { quotes: [{ ...quote, seller_id: 'hidden' }] }, { raw: [] }]) {
+    const read = createLiveStore({ now: () => start, fetcher: async () => Response.json({ ...result, ...change }) });
+    await assert.rejects(read(args), /temporarily unavailable/);
+  }
+});
