@@ -1,6 +1,6 @@
 # Open Cloud GPU Pricing Dataset
 
-[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Install the MCP server](#picksignals-mcp-server-claude-code--cursor) · [PickSignals setup guide](https://picksignals.ai/mcp)
+[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Install the MCP server](#picksignals-mcp-server) · [PickSignals setup guide](https://picksignals.ai/mcp)
 
 > This dataset updates daily for benchmarks and research. [PickSignals.ai](https://picksignals.ai) checks live availability every 15 minutes and provides 7-day price trends and price-drop email alerts.
 
@@ -96,17 +96,27 @@ GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily
 
 **Historical coverage.** Older CSV rows contain only provider minima. We removed rates below the per-GPU price floors and left gaps where no qualifying price survived. The December 23, 2026 edition combines validated daily provider lows with medians, model estimates and an offer count from the archived 14:30 UTC sample. On December 24, coverage of medians and model estimates begins with the first collection after the upgrade.
 
-## PickSignals MCP Server (Claude Code / Cursor)
+<a name="picksignals-mcp-server-claude-code--cursor"></a>
+
+## PickSignals MCP Server
 
 Ask your agent for the cheapest GPU with the memory you need, compare H100 rates by provider, or look up a GPU’s daily price history. The read-only server returns dated USD-per-GPU-hour prices and links to live stock on PickSignals.ai.
 
-With Node.js 22 or later, run [picksignals-mcp from npm](https://www.npmjs.com/package/picksignals-mcp) without a global install or an API key.
+[picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) requires Node.js 22 or later. No global install or API key is required.
+
+### Codex
+
+With the [Codex CLI](https://developers.openai.com/codex/mcp/) installed, run this once in your terminal.
 
 ```sh
-npx -y picksignals-mcp
+codex mcp add picksignals -- npx -y picksignals-mcp
 ```
 
-The server waits for MCP messages on standard input. For normal use, let your client launch it. Add this entry to your MCP configuration, keeping any existing servers.
+Run `codex mcp list` to check that `picksignals` is enabled. Codex saves the entry in `~/.codex/config.toml` and starts the server for you.
+
+### Cursor, Claude Code, Claude Desktop and Windsurf
+
+Add the following JSON to your client configuration. If you already have `mcpServers`, add only the `picksignals` entry.
 
 ```json
 {
@@ -117,6 +127,14 @@ The server waits for MCP messages on standard input. For normal use, let your cl
 ```
 
 Try asking “How has the daily low for an H100 changed over the last 14 days?”
+
+### Run manually
+
+```sh
+npx -y picksignals-mcp
+```
+
+The server waits for MCP messages on standard input. Press Ctrl+C to stop it.
 
 [Client setup guide](https://picksignals.ai/mcp) · [Tools, offline behavior and local builds](mcp/README.md)
 
