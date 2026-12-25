@@ -14,7 +14,7 @@ Each point is the lowest price across reporting providers for that GPU and UTC d
 
 ## Daily GPU prices
 
-Prices are in USD per GPU-hour. The minimum is the lowest qualifying rate seen during the UTC day. The median includes each eligible offer once per observation, so a price that stays available longer contributes more samples. **Live Offers** opens the current listings.
+Prices are in USD per GPU-hour, rounded to four decimal places at most. Halfway values round up. The minimum is the lowest qualifying rate seen during the UTC day. The median includes each eligible offer once per observation, so a price that stays available longer contributes more samples. **Live Offers** opens the current listings, which may have changed since the daily low.
 
 <!-- START:GPU_TABLE -->
 | GPU | VRAM | Lowest $/hr | Median $/hr | Cheapest Provider | Live Offers |
@@ -25,7 +25,7 @@ Prices are in USD per GPU-hour. The minimum is the lowest qualifying rate seen d
 | L40S | 48 GB | $0.48 | $1.50 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/l40s#rental-offers) |
 | A100 80GB | 80 GB | $0.57 | $1.548 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/a100#rental-offers) |
 | H100 | 80 GB | $1.25 | $3.20 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/h100#rental-offers) |
-| H200 | 141 GB | $1.9512 | $4.35 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
+| H200 | 141 GB | $1.9513 | $4.35 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
 | B200 | 192 GB | $4.7117 | $8.99 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/b200#rental-offers) |
 <!-- END:GPU_TABLE -->
 

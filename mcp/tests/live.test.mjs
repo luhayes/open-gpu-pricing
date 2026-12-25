@@ -11,6 +11,16 @@ const result = { gpu: 'h100', gpu_count: 1, vram_gb: 80, rental_type: 'on_demand
   pricing_source: 'live_api', as_of: iso(0), expires_at: iso(45 * 60000),
   availability: 'in_stock_at_last_check', quotes: [quote] };
 
+test('live tool reports the same four-decimal half-up rates as the GPU page', async () => {
+  const entry = { ...quote, variant: 'rtx-4090', usd_per_gpu_hr: .18125, instance_usd_hr: .725 };
+  const read = createLiveStore({ now: () => start, fetcher: async () => Response.json({
+    ...result, gpu: 'rtx-4090', gpu_count: 4, vram_gb: 24, quotes: [entry],
+  }) });
+  const data = await read(liveInput.parse({ gpu: 'RTX 4090', gpu_count: 4 }));
+  assert.equal(data.quotes[0].usd_per_gpu_hr, .1813);
+  assert.equal(data.quotes[0].instance_usd_hr, .725);
+});
+
 test('live schema permits one supported GPU and an exact count and rental type', () => {
   for (const gpu of ['rtx-3090', 'RTX 4090', 'RTX5090', 'a100-80gb', 'H100 80 GB', 'h200', 'b200', 'L40S']) {
     assert.equal(liveInput.parse({ gpu }).gpu_count, 1);

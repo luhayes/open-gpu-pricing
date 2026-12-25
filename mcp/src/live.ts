@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { origin } from '../../scripts/pricing-data.mjs';
+import { origin, rate } from '../../scripts/pricing-data.mjs';
 import { providers } from '../../scripts/provider_reference.mjs';
 
 const memory = { 'rtx-3090': 24, 'rtx-4090': 24, 'rtx-5090': 32, l40s: 48, a100: 80, h100: 80, h200: 141, b200: 192 };
@@ -65,6 +65,11 @@ export function createLiveStore({ fetcher = fetch, now = Date.now, timeoutMs = 5
     const data = response.parse(await res.json());
     const time = now();
     if (!valid(data, args, time)) throw new Error();
+    // Validate before rounding. Keep the two independently quoted units separate.
+    for (const quote of data.quotes) {
+      quote.usd_per_gpu_hr = rate(quote.usd_per_gpu_hr);
+      quote.instance_usd_hr = rate(quote.instance_usd_hr);
+    }
     cache.set(url, { data, until: Math.min(time + 60_000, Date.parse(data.expires_at)) });
     return data;
   }

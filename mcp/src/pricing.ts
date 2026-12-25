@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { gpuSlug, origin } from '../../scripts/pricing-data.mjs';
+import { gpuSlug, origin, roundPrice } from '../../scripts/pricing-data.mjs';
 import { providers } from '../../scripts/provider_reference.mjs';
 import type { DailyRate, History, Snapshot } from './data.js';
 
@@ -80,7 +80,7 @@ export function compareGpuProviders(snapshot: Snapshot, args: z.infer<typeof com
     const rate = rates.get(provider) ?? null;
     return {
       provider, min_usd_hr: rate,
-      delta_usd_hr: rate !== null && cheapest !== null ? Number((rate - cheapest).toFixed(6)) : null,
+      delta_usd_hr: rate !== null && cheapest !== null ? roundPrice(rate - cheapest) : null,
       delta_pct: rate !== null && cheapest !== null ? pctChange(cheapest, rate) : null,
     };
   });
