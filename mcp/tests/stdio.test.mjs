@@ -6,7 +6,7 @@ import test from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
-test('a real stdio client discovers and calls all three tools using only the bundled dataset', { timeout: 10_000 }, async t => {
+test('a real stdio client discovers four tools and keeps daily data separate when offline', { timeout: 10_000 }, async t => {
   const entry = fileURLToPath(new URL('../dist/index.js', import.meta.url));
   const snapshot = JSON.parse(await readFile(new URL('../dist/data/latest-daily-min.json', import.meta.url), 'utf8'));
   const offline = 'globalThis.fetch = async () => { throw new Error("offline test"); };';
@@ -19,7 +19,7 @@ test('a real stdio client discovers and calls all three tools using only the bun
   await client.connect(transport);
   assert.equal(client.getServerVersion().name, 'picksignals');
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(t => t.name).sort(), ['compare_gpu_providers', 'get_gpu_price_history', 'get_gpu_prices']);
+  assert.deepEqual(tools.map(t => t.name).sort(), ['compare_gpu_providers', 'get_gpu_price_history', 'get_gpu_prices', 'get_live_gpu_prices']);
   for (const tool of tools) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.inputSchema.additionalProperties, false);
@@ -39,6 +39,8 @@ test('a real stdio client discovers and calls all three tools using only the bun
     return output;
   }
 
+  assert.match((await call('get_live_gpu_prices', { gpu: 'H100' }, true)).error, /unavailable/);
+  assert.match((await call('get_live_gpu_prices', { gpu: 'H100', gpu_count: 3 }, true)).error, /gpu_count/);
   const prices = await call('get_gpu_prices', { limit: 1 });
   const cheapest = prices.prices[0];
   assert.equal(prices.snapshot_date, snapshot.snapshot_date);
@@ -52,4 +54,30 @@ test('a real stdio client discovers and calls all three tools using only the bun
   assert.equal(history.change_pct, null);
   assert.match((await call('get_gpu_prices', { limit: 1, extra: true }, true)).error, /extra/);
   assert.match((await call('get_gpu_price_history', { gpu: 'H100', days: 91 }, true)).error, /days/);
+});
+
+test('real stdio live call returns only the checked multi-GPU spot configuration', async t => {
+  const entry = fileURLToPath(new URL('../dist/index.js', import.meta.url));
+  const online = `globalThis.fetch = async (url, options) => {
+    if (url !== "https://picksignals.ai/api/live-gpu-prices?gpu=rtx-4090&gpu_count=4&rental_type=spot" ||
+        options.headers["X-PickSignals-Client"] !== "picksignals-mcp") throw new Error();
+    const stamp = new Date().toISOString();
+    return Response.json({ gpu: "rtx-4090", gpu_count: 4, vram_gb: 24, pricing_source: "live_api",
+      rental_type: "spot", availability: "in_stock_at_last_check", as_of: stamp,
+      expires_at: new Date(Date.now() + 60000).toISOString(),
+      quotes: [{ provider: "Spheron", variant: "rtx-4090", checked_at: stamp, fees_extra: false,
+        usd_per_gpu_hr: 0.5, instance_usd_hr: 2 }] });
+  };`;
+  const client = new Client({ name: 'stdio-test', version: '1.0.0' });
+  t.after(() => client.close());
+  await client.connect(new StdioClientTransport({
+    command: process.execPath, args: ['--import', 'data:text/javascript,' + encodeURIComponent(online), entry],
+    cwd: tmpdir(), stderr: 'pipe',
+  }));
+  const result = await client.callTool({ name: 'get_live_gpu_prices',
+    arguments: { gpu: 'RTX 4090', gpu_count: 4, rental_type: 'spot' } });
+  assert.equal(result.isError, false);
+  assert.equal(result.structuredContent.quotes[0].instance_usd_hr, 2);
+  assert.equal(result.structuredContent.live_url, 'https://picksignals.ai/gpu/rtx-4090?utm_source=mcp');
+  assert.equal(result.structuredContent.source, 'https://picksignals.ai');
 });

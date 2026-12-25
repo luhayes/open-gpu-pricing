@@ -1,7 +1,7 @@
 {
   "name": "picksignals-mcp",
-  "version": "0.1.0",
-  "description": "Read-only MCP server for PickSignals daily cloud GPU rental prices, provider comparisons and price history.",
+  "version": "0.2.0",
+  "description": "Read-only MCP server for PickSignals live cloud GPU prices and availability, daily provider comparisons and price history.",
   "type": "module",
   "bin": { "picksignals-mcp": "dist/index.js" },
   "engines": { "node": ">=22" },

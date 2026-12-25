@@ -102,6 +102,8 @@ GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily
 
 Ask your agent for the cheapest GPU with the memory you need, compare H100 rates by provider, or look up a GPU’s daily price history. The read-only server returns dated USD-per-GPU-hour prices and links to live stock on PickSignals.ai.
 
+With version 0.2.0 or later, ask “Which providers had two H100s available on demand at the last check?” The online `get_live_gpu_prices` tool returns up to three providers from the latest scan with check times and full instance prices. The daily dataset and its three tools stay separate.
+
 [picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) requires Node.js 22 or later. No global install or API key is required.
 
 ### Codex
