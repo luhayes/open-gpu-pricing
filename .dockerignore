@@ -1,0 +1,11 @@
+**
+!LICENSE
+!data/latest-daily-min.json
+!data/history/daily-min-history.csv
+!scripts/pricing-data.mjs
+!scripts/provider_reference.mjs
+!mcp/package.json
+!mcp/package-lock.json
+!mcp/tsconfig.json
+!mcp/scripts/build.mjs
+!mcp/src/*.ts

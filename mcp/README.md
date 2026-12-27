@@ -79,6 +79,31 @@ The last command waits for MCP messages on stdin. For a client to launch that bu
 }
 ```
 
+## Docker and Glama
+
+Build from the repository root. The build uses shared code in `scripts/` and bundles the daily JSON, historical CSV and license for offline use.
+
+```sh
+docker build -t picksignals-mcp:local .
+docker run --rm -i --read-only picksignals-mcp:local
+```
+
+Keep stdin open with `-i` and omit `-t` so the client receives only MCP messages on stdout. The server runs as the unprivileged `node` user. It needs no ports, mounts, credentials or environment variables.
+
+To test a built image, run `npm ci --prefix mcp` once to install the test client, then `node mcp/scripts/smoke-docker.mjs`. The test calls all four tools over stdio, first online and then with Docker networking disabled. The online run requires HTTPS access to `picksignals.ai` and `raw.githubusercontent.com`. Offline, only the three daily tools return data.
+
+### Glama build settings
+
+In [Glama’s build settings](https://glama.ai/blog/2026-03-15-how-to-make-a-release), select Node.js 22 on Debian and run these steps from the repository root.
+
+```sh
+npm ci --prefix mcp --include=dev --no-audit --no-fund
+npm run build --prefix mcp
+npm prune --prefix mcp --omit=dev --no-audit --no-fund
+```
+
+Set the start command to `node` with one argument, `mcp/dist/index.js` (JSON form `["node", "mcp/dist/index.js"]`). Use stdio and leave environment variables and placeholders empty.
+
 ## Tools
 
 | Tool | Example arguments | Result |
