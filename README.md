@@ -1,6 +1,9 @@
 # Open Cloud GPU Pricing Dataset
 
-[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Install the MCP server](#picksignals-mcp-server) · [PickSignals setup guide](https://picksignals.ai/mcp)
+[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp)
+[![Listed in the Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-listed-2ea44f)](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp)
+
+[Install the MCP server](#picksignals-mcp-server) · [PickSignals setup guide](https://picksignals.ai/mcp)
 
 > This dataset updates daily for benchmarks and research. [PickSignals.ai](https://picksignals.ai) checks live availability every 15 minutes and provides 7-day price trends and price-drop email alerts.
 
@@ -134,7 +137,7 @@ Add the following JSON to your client configuration. If you already have `mcpSer
 
 Try asking “How has the daily low for an H100 changed over the last 14 days?”
 
-[Client setup guide](https://picksignals.ai/mcp) · [Tools and offline behavior](mcp/README.md) · [Registry manifest](mcp/server.json)
+[Client setup guide](https://picksignals.ai/mcp) · [Tools and offline behavior](mcp/README.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp) · [Registry manifest](mcp/server.json)
 
 ## Usage
 

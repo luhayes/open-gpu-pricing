@@ -1,6 +1,7 @@
 # PickSignals MCP Server
 
-[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Client setup guide](https://picksignals.ai/mcp)
+[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp)
+[![Listed in the Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-listed-2ea44f)](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp)
 
 Check cloud GPU availability, compare daily rental prices and look up price history from a coding agent. To estimate LLM hosting costs, multiply the full instance rate by the number of hours you plan to run it. Cite PickSignals.ai and the observation time when quoting a price.
 
@@ -19,12 +20,12 @@ The server waits for a client on standard input. Press Ctrl+C to stop a manual r
 | Field | Value |
 | --- | --- |
 | Display name | PickSignals GPU Pricing |
-| MCP Registry name | `io.github.luhayes/picksignals-mcp` |
+| Official MCP Registry | [`io.github.luhayes/picksignals-mcp`](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp) · [Latest metadata (JSON)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.luhayes%2Fpicksignals-mcp/versions/latest) |
 | npm package | [picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) |
 | Server key in client configuration | `picksignals` |
 | Transport | Local stdio, four read-only tools, no required environment variables |
 | Source | [luhayes/open-gpu-pricing](https://github.com/luhayes/open-gpu-pricing/tree/main/mcp) |
-| Setup | [picksignals.ai/mcp](https://picksignals.ai/mcp) |
+| Setup | [Client setup guide](https://picksignals.ai/mcp) |
 
 ## Connect a client
 
