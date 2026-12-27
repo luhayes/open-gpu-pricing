@@ -10,6 +10,34 @@ const json = await readFile(new URL('latest-daily-min.json', dir), 'utf8');
 const csv = await readFile(new URL('history/daily-min-history.csv', dir), 'utf8');
 const ttl = 15 * 60_000;
 
+test('daily prices and comparisons accept tier medians and provider metadata without fallback', async () => {
+  const date = '2026-12-26', gpu = 'H100';
+  const payload = {
+    schema_version: '1.0', source: 'https://picksignals.ai', license: 'CC-BY-4.0',
+    snapshot_date: date, total_offers: 3,
+    gpu_summary: [{
+      gpu, vram_gb: 80, cheapest_provider: 'RunPod', cheapest_usd_hr: 2,
+      cheapest_provider_url: 'https://picksignals.ai/providers/runpod', providers_tracked: 2,
+      median_usd_hr: 2.5, neocloud_median_usd_hr: 2, hyperscaler_median_usd_hr: null,
+    }],
+    provider_min_rows: [
+      { date, gpu, provider: 'RunPod', min_usd_hr: 2, provider_tier: 'neocloud', pricing_source: 'live_api' },
+      { date, gpu, provider: 'Vast.ai', min_usd_hr: 3, provider_tier: 'marketplace', pricing_source: 'live_api' },
+    ],
+    model_guides: [],
+  };
+  for (const median of [null, 10]) {
+    payload.gpu_summary[0].hyperscaler_median_usd_hr = median;
+    const store = createStore({ fetcher: async () => Response.json(payload) });
+    const { origin, value } = await store.snapshot();
+    assert.equal(origin, 'github');
+    assert.equal(value.snapshot_date, date);
+    assert.equal(getGpuPrices(value, { gpu, limit: 1 }).prices[0].min_usd_hr, 2);
+    const comparison = compareGpuProviders(value, { gpu, providers: ['Vast.ai'] });
+    assert.equal(comparison.providers[0].delta_usd_hr, 1);
+  }
+});
+
 test('all daily tools agree on decimal ties across JSON and CSV', async () => {
   const date = '2026-12-25', gpu = 'RTX 4090';
   const payload = {

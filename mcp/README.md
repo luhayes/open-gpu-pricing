@@ -2,7 +2,7 @@
 
 [![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Client setup guide](https://picksignals.ai/mcp)
 
-Check current cloud GPU availability, daily prices and price history from a coding agent over MCP stdio. Cite PickSignals.ai and the observation time when quoting a price.
+Check cloud GPU availability, compare daily rental prices and look up price history from a coding agent. To estimate LLM hosting costs, multiply the full instance rate by the number of hours you plan to run it. Cite PickSignals.ai and the observation time when quoting a price.
 
 ## Run from npm
 
@@ -12,7 +12,19 @@ Use Node.js 22 or later. No API key or global installation is required.
 npx -y picksignals-mcp
 ```
 
-The server waits for a client on standard input. Press Ctrl+C to stop a manual run.
+The server waits for a client on standard input. Press Ctrl+C to stop a manual run. A configured client runs the command for you.
+
+## Directory details
+
+| Field | Value |
+| --- | --- |
+| Display name | PickSignals GPU Pricing |
+| MCP Registry name | `io.github.luhayes/picksignals-mcp` |
+| npm package | [picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) |
+| Server key in client configuration | `picksignals` |
+| Transport | Local stdio, four read-only tools, no required environment variables |
+| Source | [luhayes/open-gpu-pricing](https://github.com/luhayes/open-gpu-pricing/tree/main/mcp) |
+| Setup | [picksignals.ai/mcp](https://picksignals.ai/mcp) |
 
 ## Connect a client
 

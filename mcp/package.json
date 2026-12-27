@@ -1,6 +1,7 @@
 {
   "name": "picksignals-mcp",
-  "version": "0.2.1",
+  "mcpName": "io.github.luhayes/picksignals-mcp",
+  "version": "0.2.2",
   "description": "Read-only MCP server for PickSignals live cloud GPU prices and availability, daily provider comparisons and price history.",
   "type": "module",
   "bin": { "picksignals-mcp": "dist/index.js" },
@@ -12,7 +13,7 @@
     "directory": "mcp"
   },
   "license": "SEE LICENSE IN dist/LICENSE",
-  "keywords": ["mcp", "gpu", "cloud-gpu", "gpu-pricing", "h100", "rtx-4090", "rtx-5090", "vast-ai", "runpod", "picksignals"],
+  "keywords": ["mcp", "mcp-server", "gpu", "cloud-gpu", "gpu-pricing", "llm", "ai-infrastructure", "h100", "rtx-4090", "rtx-5090", "vast-ai", "runpod", "picksignals"],
   "files": ["dist"],
   "scripts": {
     "build": "tsc --noEmit && node scripts/build.mjs",
