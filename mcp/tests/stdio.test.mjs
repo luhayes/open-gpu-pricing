@@ -5,6 +5,24 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import pkg from '../package.json' with { type: 'json' };
+import registry from '../server.json' with { type: 'json' };
+
+test('the registry identifies the exact public npm release and requires only stdio', () => {
+  assert.equal(pkg.mcpName, 'io.github.luhayes/picksignals-mcp');
+  assert.equal(registry.name, pkg.mcpName);
+  assert.equal(registry.version, pkg.version);
+  assert.match(registry.version, /^\d+\.\d+\.\d+$/);
+  assert.ok(registry.description.length > 0 && registry.description.length <= 100);
+  assert.equal(registry.repository.subfolder, pkg.repository.directory);
+  assert.equal(registry.packages.length, 1);
+  const [entry] = registry.packages;
+  assert.equal(entry.registryType, 'npm');
+  assert.equal(entry.identifier, pkg.name);
+  assert.equal(entry.version, pkg.version);
+  assert.equal(entry.transport.type, 'stdio');
+  assert.deepEqual(entry.environmentVariables ?? [], []);
+});
 
 test('a real stdio client discovers four tools and keeps daily data separate when offline', { timeout: 10_000 }, async t => {
   const entry = fileURLToPath(new URL('../dist/index.js', import.meta.url));
@@ -18,6 +36,7 @@ test('a real stdio client discovers four tools and keeps daily data separate whe
   t.after(() => client.close());
   await client.connect(transport);
   assert.equal(client.getServerVersion().name, 'picksignals');
+  assert.equal(client.getServerVersion().version, registry.version);
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(t => t.name).sort(), ['compare_gpu_providers', 'get_gpu_price_history', 'get_gpu_prices', 'get_live_gpu_prices']);
   for (const tool of tools) {

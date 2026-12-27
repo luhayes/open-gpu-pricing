@@ -1,6 +1,9 @@
 # Open Cloud GPU Pricing Dataset
 
-[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp) · [Install the MCP server](#picksignals-mcp-server) · [PickSignals setup guide](https://picksignals.ai/mcp)
+[![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp)
+[![Listed in the Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-listed-2ea44f)](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp)
+
+[Install the MCP server](#picksignals-mcp-server) · [PickSignals setup guide](https://picksignals.ai/mcp)
 
 > This dataset updates daily for benchmarks and research. [PickSignals.ai](https://picksignals.ai) checks live availability every 15 minutes and provides 7-day price trends and price-drop email alerts.
 
@@ -100,11 +103,15 @@ GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily
 
 ## PickSignals MCP Server
 
-Ask your agent for the cheapest GPU with the memory you need, compare H100 rates by provider, or look up a GPU’s daily price history. The read-only server returns dated USD-per-GPU-hour prices and links to live stock on PickSignals.ai.
+Run [picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) from npm with Node.js 22 or later. No API key or global installation is required.
 
-With version 0.2.0 or later, ask “Which providers had two H100s available on demand at the last check?” The online `get_live_gpu_prices` tool returns up to three providers from the latest scan with check times and full instance prices. The daily dataset and its three tools stay separate.
+```sh
+npx -y picksignals-mcp
+```
 
-[picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) requires Node.js 22 or later. No global install or API key is required.
+The read-only server waits for MCP messages on standard input. Press Ctrl+C to stop a manual run. If you configure a client below, it starts the server for you.
+
+Ask “Which providers had two H100s on demand at the last check?” for up to three live quotes with check times and full instance prices. The three daily tools let you filter by GPU memory, compare providers and track historical lows.
 
 ### Codex
 
@@ -130,15 +137,7 @@ Add the following JSON to your client configuration. If you already have `mcpSer
 
 Try asking “How has the daily low for an H100 changed over the last 14 days?”
 
-### Run manually
-
-```sh
-npx -y picksignals-mcp
-```
-
-The server waits for MCP messages on standard input. Press Ctrl+C to stop it.
-
-[Client setup guide](https://picksignals.ai/mcp) · [Tools, offline behavior and local builds](mcp/README.md)
+[Client setup guide](https://picksignals.ai/mcp) · [Tools and offline behavior](mcp/README.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp) · [Registry manifest](mcp/server.json)
 
 ## Usage
 
