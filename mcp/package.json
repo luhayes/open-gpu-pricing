@@ -12,7 +12,7 @@
     "url": "git+https://github.com/luhayes/open-gpu-pricing.git",
     "directory": "mcp"
   },
-  "license": "SEE LICENSE IN dist/LICENSE",
+  "license": "(MIT AND CC-BY-4.0)",
   "keywords": ["mcp", "mcp-server", "gpu", "cloud-gpu", "gpu-pricing", "llm", "ai-infrastructure", "h100", "rtx-4090", "rtx-5090", "vast-ai", "runpod", "picksignals"],
   "files": ["dist"],
   "scripts": {

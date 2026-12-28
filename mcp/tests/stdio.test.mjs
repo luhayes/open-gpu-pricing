@@ -7,6 +7,18 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import pkg from '../package.json' with { type: 'json' };
 import registry from '../server.json' with { type: 'json' };
+import glama from '../../glama.json' with { type: 'json' };
+
+test('Glama identifies the GitHub maintainer and the build ships both license notices', async () => {
+  assert.equal(glama.$schema, 'https://glama.ai/mcp/schemas/server.json');
+  assert.deepEqual(glama.maintainers, [new URL(registry.repository.url).pathname.split('/')[1]]);
+  assert.equal(pkg.license, '(MIT AND CC-BY-4.0)');
+  for (const [path, notice] of [['LICENSE', 'MIT License'], ['data/LICENSE', 'CC BY 4.0']]) {
+    const source = await readFile(new URL('../../' + path, import.meta.url), 'utf8');
+    assert.ok(source.includes(notice));
+    assert.equal(await readFile(new URL('../dist/' + path, import.meta.url), 'utf8'), source);
+  }
+});
 
 test('the registry identifies the exact public npm release and requires only stdio', () => {
   assert.equal(pkg.mcpName, 'io.github.luhayes/picksignals-mcp');

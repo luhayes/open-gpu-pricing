@@ -12,7 +12,7 @@ await build({
   bundle: true, packages: 'external', splitting: true,
 });
 await mkdir(new URL('data/history/', out), { recursive: true });
-for (const file of ['LICENSE', 'data/latest-daily-min.json', 'data/history/daily-min-history.csv']) {
+for (const file of ['LICENSE', 'data/LICENSE', 'data/latest-daily-min.json', 'data/history/daily-min-history.csv']) {
   await copyFile(new URL(file, repo), new URL(file, out));
 }
 await chmod(new URL('index.js', out), 0o755);

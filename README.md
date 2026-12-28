@@ -2,6 +2,7 @@
 
 [![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp)
 [![Listed in the Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-listed-2ea44f)](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp)
+[![PickSignals MCP score on Glama](https://glama.ai/mcp/servers/luhayes/open-gpu-pricing/badges/score.svg)](https://glama.ai/mcp/servers/luhayes/open-gpu-pricing)
 
 [Install the MCP server](#picksignals-mcp-server) · [PickSignals setup guide](https://picksignals.ai/mcp)
 
@@ -175,4 +176,4 @@ Credit [PickSignals.ai](https://picksignals.ai) when reusing the data, link to [
 
 Suggested citation: **PickSignals.ai, Open Cloud GPU Pricing Dataset, UTC snapshot YYYY-MM-DD.** [Source](https://picksignals.ai) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The data, generated pricing tables and trend chart use CC BY 4.0. The scripts, examples, workflow and MCP server code use the MIT License. [License terms](LICENSE)
+The data, generated pricing tables and trend chart use [CC BY 4.0](data/LICENSE). The scripts, examples, workflow and MCP server code use the [MIT License](LICENSE).

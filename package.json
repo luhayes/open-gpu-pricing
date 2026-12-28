@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "(MIT AND CC-BY-4.0)",
   "engines": { "node": ">=22" },
   "scripts": {
     "update": "node scripts/update_dataset.mjs",

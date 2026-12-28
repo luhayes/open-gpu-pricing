@@ -9,7 +9,7 @@ COPY mcp/scripts/build.mjs ./scripts/
 COPY mcp/src/ ./src/
 COPY scripts/pricing-data.mjs scripts/provider_reference.mjs /app/scripts/
 COPY LICENSE /app/
-COPY data/latest-daily-min.json /app/data/
+COPY data/LICENSE data/latest-daily-min.json /app/data/
 COPY data/history/daily-min-history.csv /app/data/history/
 RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 

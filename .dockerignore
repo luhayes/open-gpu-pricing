@@ -1,5 +1,6 @@
 **
 !LICENSE
+!data/LICENSE
 !data/latest-daily-min.json
 !data/history/daily-min-history.csv
 !scripts/pricing-data.mjs

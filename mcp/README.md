@@ -2,6 +2,7 @@
 
 [![picksignals-mcp version on npm](https://img.shields.io/npm/v/picksignals-mcp?label=picksignals-mcp)](https://www.npmjs.com/package/picksignals-mcp)
 [![Listed in the Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-listed-2ea44f)](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp)
+[![PickSignals MCP score on Glama](https://glama.ai/mcp/servers/luhayes/open-gpu-pricing/badges/score.svg)](https://glama.ai/mcp/servers/luhayes/open-gpu-pricing)
 
 Check cloud GPU availability, compare daily rental prices and look up price history from a coding agent. To estimate LLM hosting costs, multiply the full instance rate by the number of hours you plan to run it. Cite PickSignals.ai and the observation time when quoting a price.
 
@@ -20,6 +21,7 @@ The server waits for a client on standard input. Press Ctrl+C to stop a manual r
 | Field | Value |
 | --- | --- |
 | Display name | PickSignals GPU Pricing |
+| Glama | [Server listing](https://glama.ai/mcp/servers/luhayes/open-gpu-pricing) · [Tool schemas](https://glama.ai/mcp/servers/luhayes/open-gpu-pricing/schema) |
 | Official MCP Registry | [`io.github.luhayes/picksignals-mcp`](https://registry.modelcontextprotocol.io/?q=io.github.luhayes%2Fpicksignals-mcp) · [Latest metadata (JSON)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.luhayes%2Fpicksignals-mcp/versions/latest) |
 | npm package | [picksignals-mcp](https://www.npmjs.com/package/picksignals-mcp) |
 | Server key in client configuration | `picksignals` |
@@ -81,7 +83,7 @@ The last command waits for MCP messages on stdin. For a client to launch that bu
 
 ## Docker and Glama
 
-Build from the repository root. The build uses shared code in `scripts/` and bundles the daily JSON, historical CSV and license for offline use.
+Build from the repository root. The build uses shared code in `scripts/` and bundles the daily JSON, historical CSV and both license notices for offline use.
 
 ```sh
 docker build -t picksignals-mcp:local .
@@ -131,4 +133,4 @@ The server reads the [published daily JSON](https://raw.githubusercontent.com/lu
 
 `data_origin` is `github` after a successful read. If GitHub is unavailable, the server uses the package copy (`bundled`) or a newer validated download still in memory (`last_known_good`). Use the returned `snapshot_date` when citing a rate. A local build takes its bundled files from the checkout’s `data/` directory.
 
-Run `npm test --prefix mcp` from the repository root to check the tools, offline loading and a real client/server stdio exchange. The server code uses the MIT License. Bundled pricing data uses CC BY 4.0 with attribution to PickSignals.ai. [Source](https://picksignals.ai) · [License terms](https://github.com/luhayes/open-gpu-pricing/blob/main/LICENSE)
+Run `npm test --prefix mcp` from the repository root to check the tools, offline loading and a real client/server stdio exchange. The server code uses the [MIT License](https://github.com/luhayes/open-gpu-pricing/blob/main/LICENSE). Bundled pricing data uses [CC BY 4.0](https://github.com/luhayes/open-gpu-pricing/blob/main/data/LICENSE) with attribution to [PickSignals.ai](https://picksignals.ai).
