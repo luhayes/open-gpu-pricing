@@ -5,7 +5,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema, ToolSchema } from '@mode
 import { z } from 'zod';
 import metadata from '../package.json' with { type: 'json' };
 import { origin } from '../../scripts/pricing-data.mjs';
-import { createLiveStore, liveInput } from './live.js';
+import { createLiveStore, liveInput, LiveQueryError } from './live.js';
 import { createStore } from './data.js';
 import { pricesInput, compareInput, historyInput, getGpuPrices, compareGpuProviders, getGpuPriceHistory } from './pricing.js';
 
@@ -56,6 +56,11 @@ server.setRequestHandler(CallToolRequestSchema, async ({ params }) => {
       ? error.issues.map(i => (i.path.join('.') || 'arguments') + ': ' + i.message).join('. ')
       : error instanceof Error ? error.message : 'Unable to read pricing data.';
     payload = { error: message };
+    if (error instanceof LiveQueryError) {
+      payload.error_code = error.code;
+      if (error.status) payload.http_status = error.status;
+      if (error.retrySeconds) payload.retry_after_seconds = error.retrySeconds;
+    }
   }
   const data = { source: origin, unit: 'USD per GPU-hour', ...payload };
   return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data, isError };

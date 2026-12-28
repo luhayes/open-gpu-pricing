@@ -1,7 +1,7 @@
 {
   "name": "picksignals-mcp",
   "mcpName": "io.github.luhayes/picksignals-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Read-only MCP server for PickSignals live cloud GPU prices and availability, daily provider comparisons and price history.",
   "type": "module",
   "bin": { "picksignals-mcp": "dist/index.js" },

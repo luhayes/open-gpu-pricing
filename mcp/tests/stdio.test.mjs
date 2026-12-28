@@ -70,7 +70,12 @@ test('a real stdio client discovers four tools and keeps daily data separate whe
     return output;
   }
 
-  assert.match((await call('get_live_gpu_prices', { gpu: 'H100' }, true)).error, /unavailable/);
+  const live = await call('get_live_gpu_prices', { gpu: 'H100' }, true);
+  assert.equal(live.error_code, 'network_error');
+  assert.match(live.error, /unavailable/);
+  assert.doesNotMatch(live.error, /offline test/);
+  assert.equal(live.quotes, undefined);
+  assert.equal(live.http_status, undefined);
   assert.match((await call('get_live_gpu_prices', { gpu: 'H100', gpu_count: 3 }, true)).error, /gpu_count/);
   const prices = await call('get_gpu_prices', { limit: 1 });
   const cheapest = prices.prices[0];
@@ -90,6 +95,7 @@ test('a real stdio client discovers four tools and keeps daily data separate whe
 test('real stdio live call returns only the checked multi-GPU spot configuration', async t => {
   const entry = fileURLToPath(new URL('../dist/index.js', import.meta.url));
   const online = `globalThis.fetch = async (url, options) => {
+    if (url.includes('gpu=h100&')) return new Response('private details', {status: 503, headers: {'Retry-After': '35'}});
     if (url !== "https://picksignals.ai/api/live-gpu-prices?gpu=rtx-4090&gpu_count=4&rental_type=spot" ||
         options.headers["X-PickSignals-Client"] !== "picksignals-mcp") throw new Error();
     const stamp = new Date().toISOString();
@@ -111,4 +117,13 @@ test('real stdio live call returns only the checked multi-GPU spot configuration
   assert.equal(result.structuredContent.quotes[0].instance_usd_hr, 2);
   assert.equal(result.structuredContent.live_url, 'https://picksignals.ai/gpu/rtx-4090?utm_source=mcp');
   assert.equal(result.structuredContent.source, 'https://picksignals.ai');
+
+  const failed = await client.callTool({ name: 'get_live_gpu_prices', arguments: { gpu: 'H100' } });
+  assert.equal(failed.isError, true);
+  assert.deepEqual(failed.structuredContent, JSON.parse(failed.content[0].text));
+  assert.equal(failed.structuredContent.error_code, 'http_error');
+  assert.equal(failed.structuredContent.http_status, 503);
+  assert.equal(failed.structuredContent.retry_after_seconds, 35);
+  assert.equal(failed.structuredContent.quotes, undefined);
+  assert.doesNotMatch(failed.content[0].text, /private details/);
 });

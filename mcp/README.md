@@ -127,7 +127,9 @@ The dataset records VRAM for the configuration that supplied the model’s overa
 
 The live tool calls [PickSignals](https://picksignals.ai/mcp) with the GPU configuration and a client label. Follow the tagged `live_url` to check availability and final fees. Providers are sampled every 15 minutes. Check each quote’s `checked_at`. Stock can change before checkout. An empty list means there were no confirmed offers in the sample.
 
-Live results are cached for at most 60 seconds per client and at the edge, subject to a 45-minute source expiry. The API allows 10 requests per minute per IP at each Cloudflare location. After a rate limit, wait 60 seconds. If the network fails or the data expires, the live tool reports an error. Only the three daily tools support offline use.
+Live results are cached for at most 60 seconds per client and at the edge, subject to a 45-minute source expiry. The API allows 10 requests per minute per IP at each Cloudflare location. Clients sharing a public IP share this allowance. Only the three daily tools support offline use.
+
+For a live query failure, check `error_code` and `http_status` when present. Wait for `retry_after_seconds` before retrying HTTP 429 or 503 (normally 60 seconds). For `network_error` or `timeout`, check HTTPS access to `picksignals.ai` from the machine running the MCP server. The tool withholds expired or invalid responses. A successful `no_confirmed_offers` result needs no retry.
 
 The server reads the [published daily JSON](https://raw.githubusercontent.com/luhayes/open-gpu-pricing/main/data/latest-daily-min.json) for prices and comparisons, and the [historical CSV](https://raw.githubusercontent.com/luhayes/open-gpu-pricing/main/data/history/daily-min-history.csv) for history. Each file is fetched on demand, validated and cached in memory for 15 minutes. The network timeout is five seconds.
 

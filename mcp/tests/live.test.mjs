@@ -70,6 +70,50 @@ test('expiry applies inside local TTL, no reuse after errors, 429 backs off acro
   assert.equal(hits, 3);
 });
 
+test('diagnostics separate HTTP, timeout, network, invalid JSON and stale data without leaking bodies', async () => {
+  const secret = 'private upstream details';
+  for (const [fetcher, expected] of [
+    [async () => new Response(secret, { status: 403 }), { code: 'http_error', status: 403 }],
+    [async () => new Response(secret, { status: 503, headers: { 'Retry-After': '25' } }),
+      { code: 'http_error', status: 503, retrySeconds: 25 }],
+    [async () => { throw new DOMException(secret, 'TimeoutError'); }, { code: 'timeout' }],
+    [async () => { throw new TypeError(secret); }, { code: 'network_error' }],
+    [async () => new Response(secret), { code: 'invalid_response' }],
+    [async () => Response.json({ ...result, raw: secret }), { code: 'invalid_response' }],
+    [async () => Response.json({ ...result, expires_at: iso(0) }), { code: 'expired_response' }],
+  ]) {
+    const read = createLiveStore({ now: () => start, fetcher });
+    await assert.rejects(read(args), error => {
+      assert.equal(error.code, expected.code);
+      assert.equal(error.status, expected.status);
+      assert.equal(error.retrySeconds, expected.retrySeconds);
+      assert.ok(!error.message.includes(secret));
+      return true;
+    });
+  }
+});
+
+test('a concurrent 429 respects Retry-After and does not relabel other pending errors', async () => {
+  let time = start, hits = 0;
+  const slow = Promise.withResolvers();
+  const read = createLiveStore({ now: () => time, fetcher: async () => {
+    hits++;
+    if (hits === 1) return slow.promise;
+    if (hits === 2) return new Response(null, { status: 429, headers: { 'Retry-After': '20' } });
+    return Response.json(result);
+  } });
+  const first = read(args);
+  await assert.rejects(read({ ...args, gpu: 'h200' }), { code: 'rate_limited', status: 429, retrySeconds: 20 });
+  slow.resolve(new Response(null, { status: 503 }));
+  await assert.rejects(first, { code: 'http_error', status: 503, retrySeconds: 60 });
+  time += 14500;
+  await assert.rejects(read(args), { code: 'rate_limited', retrySeconds: 6 });
+  assert.equal(hits, 2);
+  time += 5500;
+  assert.equal((await read(args)).quotes.length, 1);
+  assert.equal(hits, 3);
+});
+
 test('stale, malformed, excessive, mismatched and private data are never forwarded', async () => {
   for (const change of [{ gpu: 'b200' }, { vram_gb: 94 }, { rental_type: 'spot' }, { gpu_count: 8 },
     { expires_at: iso(0) }, { as_of: iso(61000) }, { pricing_source: 'published_rate' },
