@@ -8,7 +8,7 @@
 
 > This dataset updates daily for benchmarks and research. [PickSignals.ai](https://picksignals.ai) checks live availability every 15 minutes and provides 7-day price trends and price-drop email alerts.
 
-<!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-26 · 4,156 eligible offers in the latest sample
+<!-- LAST_UPDATED --> Latest UTC snapshot: 2026-12-27 · 3,756 eligible offers in the latest sample
 
 ## GPU price trends
 
@@ -23,14 +23,14 @@ Prices are in USD per GPU-hour, rounded to four decimal places at most. Halfway 
 <!-- START:GPU_TABLE -->
 | GPU | VRAM | Lowest $/hr | Median $/hr | Cheapest Provider | Live Offers |
 | --- | ---: | ---: | ---: | --- | --- |
-| RTX 3090 | 24 GB | $0.0833 | $0.1838 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-3090#rental-offers) |
-| RTX 4090 | 24 GB | $0.1813 | $0.4167 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-4090#rental-offers) |
-| RTX 5090 | 32 GB | $0.2458 | $0.625 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-5090#rental-offers) |
+| RTX 3090 | 24 GB | $0.0677 | $0.1875 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-3090#rental-offers) |
+| RTX 4090 | 24 GB | $0.1813 | $0.40 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-4090#rental-offers) |
+| RTX 5090 | 32 GB | $0.2292 | $0.60 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/rtx-5090#rental-offers) |
 | L40S | 48 GB | $0.38 | $1.50 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/l40s#rental-offers) |
-| A100 80GB | 80 GB | $0.45 | $1.512 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/a100#rental-offers) |
-| H100 | 80 GB | $1.25 | $3.384 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/h100#rental-offers) |
-| H200 | 141 GB | $1.6263 | $4.30 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
-| B200 | 192 GB | $4.3625 | $8.99 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/b200#rental-offers) |
+| A100 80GB | 80 GB | $0.45 | $1.4855 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/a100#rental-offers) |
+| H100 | 80 GB | $1.25 | $3.20 | [Clore.ai](https://picksignals.ai/providers/clore) | [Live offers](https://picksignals.ai/gpu/h100#rental-offers) |
+| H200 | 141 GB | $2.00 | $4.584 | [Lium](https://picksignals.ai/providers/lium) | [Live offers](https://picksignals.ai/gpu/h200#rental-offers) |
+| B200 | 192 GB | $4.3625 | $8.937 | [Spheron](https://picksignals.ai/providers/spheron) | [Live offers](https://picksignals.ai/gpu/b200#rental-offers) |
 <!-- END:GPU_TABLE -->
 
 *VRAM shows nominal memory per card, and PickSignals filters implausible peer-to-peer hardware reports and price outliers before calculating daily rates.*
@@ -60,32 +60,32 @@ Each estimate covers a **whole instance** at the indicated precision or memory t
 <!-- START:MODEL_TABLE -->
 | Model | Min VRAM | GPU configuration | Est. $/instance·hr | Guide |
 | --- | ---: | --- | ---: | --- |
-| DeepSeek-R1-Distill-Llama-70B · Q4 | 55 GB | RTX PRO 5000 Blackwell · single GPU · fees extra | $0.3958 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
-| DeepSeek-R1 671B · Q4 | 492 GB | A100 SXM4 · multi-GPU · Spot | $8.3387 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
-| DeepSeek-V3 · Q4 | 492 GB | A100 SXM4 · multi-GPU · Spot | $8.3387 | [Guide](https://picksignals.ai/run/deepseek-v3) |
-| Qwen4-35B-A3B · Q4 | 45 GB | RTX 3090 · multi-GPU · fees extra | $0.1917 | [Guide](https://picksignals.ai/run/qwen4-35b-a3b) |
-| Qwen3.8-27B · Q4 | 25 GB | RTX 3090 · multi-GPU · fees extra | $0.1917 | [Guide](https://picksignals.ai/run/qwen3-8-27b) |
-| Qwen3.5-9B · Q4 | 9 GB | RTX 3060 · single GPU · fees extra | $0.0333 | [Guide](https://picksignals.ai/run/qwen3-5-9b) |
-| Qwen2.5 72B Instruct · Q4 | 56 GB | RTX PRO 5000 Blackwell · single GPU · fees extra | $0.3958 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
-| Qwen2.5-Coder 32B Instruct · Q4 | 28 GB | RTX 3090 · multi-GPU · fees extra | $0.1917 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
-| Qwen3 32B · Q4 | 28 GB | RTX 3090 · multi-GPU · fees extra | $0.1917 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
-| Llama 3.3 70B Instruct · Q4 | 55 GB | RTX PRO 5000 Blackwell · single GPU · fees extra | $0.3958 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
-| Llama 3.1 8B Instruct · Q4 | 8 GB | RTX 3060 · single GPU · fees extra | $0.0333 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
-| Llama 3.1 405B Instruct · Q4 | 300 GB | A100 PCIE · multi-GPU · Spot | $2.60 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
-| Mistral Large 2 · Q4 | 97 GB | A100 PCIE · multi-GPU · Spot | $0.90 | [Guide](https://picksignals.ai/run/mistral-large-2) |
-| Gemma 3 27B IT · Q4 | 24 GB | RTX 3090 · single GPU · fees extra | $0.0833 | [Guide](https://picksignals.ai/run/gemma-3-27b) |
-| Gemma 4 26B A4B IT · Q4 | 23 GB | RTX 3060 · multi-GPU · fees extra | $0.0667 | [Guide](https://picksignals.ai/run/gemma-4-26b-a4b-it) |
-| FLUX.1 \[dev\] · MIN | 16 GB | A4500 · single GPU · fees extra | $0.0667 | [Guide](https://picksignals.ai/run/flux-1-dev) |
-| SDXL in ComfyUI · MIN | 8 GB | RTX 3060 · single GPU · fees extra | $0.0333 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
-| Wan2.1 T2V-14B · MIN | 16 GB | A4500 · single GPU · fees extra | $0.0667 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
+| DeepSeek-R1-Distill-Llama-70B · Q4 | 55 GB | RTX 3090 · multi-GPU · fees extra | $0.2708 | [Guide](https://picksignals.ai/run/deepseek-r1-70b) |
+| DeepSeek-R1 671B · Q4 | 492 GB | RTX PRO 5000 Blackwell · multi-GPU | $5.8704 | [Guide](https://picksignals.ai/run/deepseek-r1-671b) |
+| DeepSeek-V3 · Q4 | 492 GB | RTX PRO 5000 Blackwell · multi-GPU | $5.8704 | [Guide](https://picksignals.ai/run/deepseek-v3) |
+| Qwen4-35B-A3B · Q4 | 45 GB | RTX 3090 · multi-GPU · fees extra | $0.1354 | [Guide](https://picksignals.ai/run/qwen4-35b-a3b) |
+| Qwen3.8-27B · Q4 | 25 GB | RTX 3090 · multi-GPU · fees extra | $0.1354 | [Guide](https://picksignals.ai/run/qwen3-8-27b) |
+| Qwen3.5-9B · Q4 | 9 GB | RTX 3060 · single GPU · fees extra | $0.0375 | [Guide](https://picksignals.ai/run/qwen3-5-9b) |
+| Qwen2.5 72B Instruct · Q4 | 56 GB | RTX 3090 · multi-GPU · fees extra | $0.2708 | [Guide](https://picksignals.ai/run/qwen-2-5-72b) |
+| Qwen2.5-Coder 32B Instruct · Q4 | 28 GB | RTX 3090 · multi-GPU · fees extra | $0.1354 | [Guide](https://picksignals.ai/run/qwen-2-5-coder-32b) |
+| Qwen3 32B · Q4 | 28 GB | RTX 3090 · multi-GPU · fees extra | $0.1354 | [Guide](https://picksignals.ai/run/qwen-3-32b) |
+| Llama 3.3 70B Instruct · Q4 | 55 GB | RTX 3090 · multi-GPU · fees extra | $0.2708 | [Guide](https://picksignals.ai/run/llama-3-3-70b) |
+| Llama 3.1 8B Instruct · Q4 | 8 GB | RTX 3060 · single GPU · fees extra | $0.0375 | [Guide](https://picksignals.ai/run/llama-3-1-8b) |
+| Llama 3.1 405B Instruct · Q4 | 300 GB | A100 SXM4 · multi-GPU | $3.7348 | [Guide](https://picksignals.ai/run/llama-3-1-405b) |
+| Mistral Large 2 · Q4 | 97 GB | A100 SXM4 · multi-GPU · fees extra | $0.7813 | [Guide](https://picksignals.ai/run/mistral-large-2) |
+| Gemma 3 27B IT · Q4 | 24 GB | RTX 3090 · single GPU · fees extra | $0.0677 | [Guide](https://picksignals.ai/run/gemma-3-27b) |
+| Gemma 4 26B A4B IT · Q4 | 23 GB | RTX 3090 · single GPU · fees extra | $0.0677 | [Guide](https://picksignals.ai/run/gemma-4-26b-a4b-it) |
+| FLUX.1 \[dev\] · MIN | 16 GB | RTX 5060 Ti · single GPU · fees extra | $0.0604 | [Guide](https://picksignals.ai/run/flux-1-dev) |
+| SDXL in ComfyUI · MIN | 8 GB | RTX 3060 · single GPU · fees extra | $0.0375 | [Guide](https://picksignals.ai/run/sdxl-comfyui) |
+| Wan2.1 T2V-14B · MIN | 16 GB | RTX 5060 Ti · single GPU · fees extra | $0.0604 | [Guide](https://picksignals.ai/run/wan-2-1-14b) |
 | HunyuanVideo · MIN | 45 GB | RTX 6000 Ada · single GPU · fees extra | $0.2083 | [Guide](https://picksignals.ai/run/hunyuan-video) |
-| FLUX.2 \[dev\] · MIN | 24 GB | RTX 3090 · single GPU · fees extra | $0.0833 | [Guide](https://picksignals.ai/run/flux-2-dev) |
-| Qwen-Image 2.1 · MIN | 12 GB | RTX 3060 · single GPU · fees extra | $0.0333 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
-| Z-Image-Turbo · MIN | 8 GB | RTX 3060 · single GPU · fees extra | $0.0333 | [Guide](https://picksignals.ai/run/z-image-turbo) |
-| MiniMax H3 · MIN | 24 GB | RTX 3090 · single GPU · fees extra | $0.0833 | [Guide](https://picksignals.ai/run/minimax-h3) |
-| Wan2.2 T2V-A14B · MIN | 24 GB | RTX 3090 · single GPU · fees extra | $0.0833 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
+| FLUX.2 \[dev\] · MIN | 24 GB | RTX 3090 · single GPU · fees extra | $0.0677 | [Guide](https://picksignals.ai/run/flux-2-dev) |
+| Qwen-Image 2.1 · MIN | 12 GB | RTX 3060 · single GPU · fees extra | $0.0375 | [Guide](https://picksignals.ai/run/qwen-image-2-1) |
+| Z-Image-Turbo · MIN | 8 GB | RTX 3060 · single GPU · fees extra | $0.0375 | [Guide](https://picksignals.ai/run/z-image-turbo) |
+| MiniMax H3 · MIN | 24 GB | RTX 3090 · single GPU · fees extra | $0.0677 | [Guide](https://picksignals.ai/run/minimax-h3) |
+| Wan2.2 T2V-A14B · MIN | 24 GB | RTX 3090 · single GPU · fees extra | $0.0677 | [Guide](https://picksignals.ai/run/wan-2-2-a14b) |
 | LTX-2.5 · MIN | 32 GB | RTX PRO 4500 Blackwell · single GPU · fees extra | $0.2058 | [Guide](https://picksignals.ai/run/ltx-2-5) |
-| HunyuanVideo 1.5 · MIN | 14 GB | RTX A4000 · single GPU | $0.0628 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
+| HunyuanVideo 1.5 · MIN | 14 GB | RTX A4000 · single GPU | $0.0548 | [Guide](https://picksignals.ai/run/hunyuan-video-1-5) |
 <!-- END:MODEL_TABLE -->
 
 ## Data files
