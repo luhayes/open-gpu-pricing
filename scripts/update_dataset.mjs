@@ -1,5 +1,6 @@
 import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderGpuTrends } from './gpu_trends.mjs';
 import { renderProviderTable } from './provider_reference.mjs';
@@ -103,7 +104,52 @@ export function updateReadmeMarkers(readme, summary) {
   return lines.join(newline);
 }
 
-async function publish(directory, summary) {
+const dayMs = 86_400_000;
+const dayBefore = (date, offset = 1) => new Date(date - offset * dayMs).toISOString().slice(0, 10);
+
+async function download(url, { retry = false, wait = sleep } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000) });
+      requireValue(response.status === 200, 'Daily summary endpoint returned HTTP ' + response.status);
+      return validatePayload(await response.json());
+    } catch (error) {
+      const status = response?.status;
+      const transient = !response || status === 429 || status >= 500 || error.name === 'TimeoutError';
+      const retryAfter = response?.headers.get('retry-after');
+      const seconds = retryAfter ? Number(retryAfter) : 0;
+      // Leave long backoffs to the next scheduled run. Never retry a bad schema.
+      if (!retry || !transient || attempt >= 2 || !Number.isFinite(seconds) || seconds > 30) throw error;
+      await wait(Math.max(seconds, 2 ** (attempt + 1)) * 1000);
+    }
+  }
+}
+
+// The source retains seven closed UTC editions, including the newest one.
+// A missing archive must never prevent today's valid data from being published.
+async function recoverGaps(url, latest, existing) {
+  const observed = new Set(existing.map(row => row.date));
+  const first = existing.reduce((min, row) => row.date < min ? row.date : min, latest);
+  const recovered = [], missing = [];
+  for (let offset = 6; offset > 0; offset--) {
+    const date = dayBefore(Date.parse(latest), offset);
+    if (date < first || observed.has(date)) continue;
+    const archive = new URL(url);
+    archive.searchParams.set('date', date);
+    try {
+      const edition = await download(archive.href);
+      requireValue(edition.snapshot_date === date, 'Received ' + edition.snapshot_date + ' instead');
+      recovered.push(edition);
+    } catch (error) {
+      missing.push(date);
+      console.warn('Could not recover UTC edition ' + date + ' – ' + error.message);
+    }
+  }
+  return { recovered, missing };
+}
+
+async function publish(directory, summary, dailyUrl) {
   // A second local process must not read and replace history while this one is updating it.
   const stage = join(directory, '.dataset-update.tmp');
   await mkdir(stage);
@@ -118,7 +164,12 @@ async function publish(directory, summary) {
       }
     })));
     const daily = mergeHistoryRows([], summary.provider_min_rows);
-    const history = mergeHistoryRows(parseHistory(original.get(historyFile)), daily);
+    const existing = parseHistory(original.get(historyFile));
+    if (dailyUrl) requireValue(!existing.some(row => row.date > summary.snapshot_date),
+      'History is ahead of the requested UTC edition');
+    const { recovered, missing } = dailyUrl
+      ? await recoverGaps(dailyUrl, summary.snapshot_date, existing) : { recovered: [], missing: [] };
+    const history = mergeHistoryRows(existing, [...recovered.flatMap(edition => edition.provider_min_rows), ...daily]);
     const next = new Map([[historyFile, asCsv(history)], [trendChart, renderGpuTrends(history)]]);
     // A replay of an older edition may correct history without rolling back the latest files.
     if (history.at(-1).date === summary.snapshot_date) {
@@ -145,25 +196,35 @@ async function publish(directory, summary) {
       }
       throw error;
     }
-    return changed.length;
+    return { filesChanged: changed.length, recovered: recovered.map(edition => edition.snapshot_date), missing };
   } finally {
     await rm(stage, { recursive: true, force: true });
   }
 }
 
-export async function updateDataset({ directory = root, url = process.env.SUMMARY_URL || origin + '/api/open-daily-summary.json' } = {}) {
-  const response = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000) });
-  requireValue(response.status === 200, 'Daily summary endpoint returned HTTP ' + response.status);
-  const summary = validatePayload(await response.json());
-  const filesChanged = await publish(directory, summary);
-  return { date: summary.snapshot_date, filesChanged };
+export async function updateDataset({
+  directory = root, url = process.env.SUMMARY_URL || origin + '/api/open-daily-summary.json',
+  daily = false, now = new Date(), wait,
+} = {}) {
+  const summary = await download(url, { retry: daily, wait });
+  if (daily) {
+    const target = dayBefore(now);
+    requireValue(summary.snapshot_date === target,
+      'Expected closed UTC edition ' + target + ', received ' + summary.snapshot_date + '. No files changed.');
+  }
+  return { date: summary.snapshot_date, ...await publish(directory, summary, daily ? url : null) };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   try {
-    const { date, filesChanged } = await updateDataset();
-    if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'snapshot_date=' + date + '\n');
+    const daily = process.argv.includes('--daily');
+    const { date, filesChanged, recovered, missing } = await updateDataset({ daily });
+    if (process.env.GITHUB_OUTPUT) {
+      const gaps = daily ? 'missing_dates=' + missing.join(',') + '\n' : '';
+      await appendFile(process.env.GITHUB_OUTPUT, 'snapshot_date=' + date + '\n' + gaps);
+    }
     console.log(`UTC snapshot ${date} · ${filesChanged} files changed`);
+    if (recovered.length) console.log('Recovered UTC dates ' + recovered.join(', '));
   } catch (error) {
     console.error('Dataset update failed: ' + error.message);
     process.exitCode = 1;

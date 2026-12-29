@@ -29,7 +29,7 @@ const response = z.strictObject({
     variant: z.string().regex(/^[a-z0-9-]{1,40}$/),
     usd_per_gpu_hr: z.number().positive(), instance_usd_hr: z.number().positive(),
     checked_at: instant, fees_extra: z.boolean(),
-  })).max(3),
+  })).max(providerNames.size),
 });
 type Query = z.infer<typeof liveInput>;
 type Live = z.infer<typeof response>;
@@ -79,7 +79,11 @@ export function createLiveStore({ fetcher = fetch, now = Date.now, timeoutMs = 5
     let body: unknown;
     try {
       const res = await fetcher(url, { redirect: 'error', signal,
-        headers: { accept: 'application/json', 'X-PickSignals-Client': 'picksignals-mcp' } });
+        headers: {
+          accept: 'application/json',
+          'X-PickSignals-Client': 'picksignals-mcp',
+          'X-PickSignals-Providers': 'all',
+        } });
       if (!res.ok) {
         void res.body?.cancel().catch(() => {});
         const delay = Number(res.headers.get('retry-after'));

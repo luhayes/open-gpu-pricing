@@ -263,6 +263,89 @@ test('HTTP errors, invalid JSON and invalid summaries preserve every existing fi
   assert.ok(fetchMock.mock.calls.every(call => call.arguments[1].signal instanceof AbortSignal));
 });
 
+const dailyOptions = {
+  url: 'https://example.test/summary', daily: true, now: new Date('2026-01-11T00:37:00Z'),
+};
+
+test('scheduled updates require yesterday in UTC, even if a stale HTTP 200 would change the files', async t => {
+  const directory = await workspace(t);
+  await updateDataset({ directory, url: dataUrl(sample('2026-01-09')) });
+  const before = await contents(directory);
+  for (const date of ['2026-01-08', '2026-01-09', '2026-01-11', '2026-01-12']) {
+    await assert.rejects(updateDataset({ ...dailyOptions, directory, url: dataUrl(sample(date, 4)) }),
+      /Expected closed UTC edition 2026-01-10/);
+    assert.deepEqual(await contents(directory), before);
+  }
+});
+
+test('a delayed run recovers only missing closed days and the next scheduled run makes no changes', async t => {
+  const directory = await workspace(t);
+  for (const date of ['2026-01-06', '2026-01-08']) await updateDataset({ directory, url: dataUrl(sample(date)) });
+  const requested = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    const date = new URL(url).searchParams.get('date');
+    requested.push(date);
+    return Response.json(sample(date ?? '2026-01-10', date ? 2 : 3));
+  });
+  const result = await updateDataset({ ...dailyOptions, directory });
+  assert.deepEqual(result.recovered, ['2026-01-07', '2026-01-09']);
+  assert.deepEqual(result.missing, []);
+  const published = await contents(directory);
+  assert.equal(JSON.parse(published[1]).snapshot_date, '2026-01-10');
+  assert.equal(published[2], header + '2026-01-10,A100 80GB,"Cloud, ""A""",3\r\n');
+  assert.deepEqual(published[3].match(/2026-01-\d{2}/g),
+    ['2026-01-06', '2026-01-07', '2026-01-08', '2026-01-09', '2026-01-10']);
+  assert.match(published[4], /2026-01-09 · A100 80GB/);
+  assert.equal((await updateDataset({ ...dailyOptions, directory })).filesChanged, 0);
+  assert.deepEqual(await contents(directory), published);
+  assert.deepEqual(requested, [null, '2026-01-07', '2026-01-09', null]);
+});
+
+test('unavailable, mislabeled and invalid archives stay gaps while a valid latest edition advances', async t => {
+  const directory = await workspace(t);
+  await updateDataset({ directory, url: dataUrl(sample('2026-01-01')) });
+  let repaired = false;
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async url => {
+    const date = new URL(url).searchParams.get('date');
+    requests.push(date);
+    if (!repaired) {
+      if (date === '2026-01-04') return new Response(null, { status: 404 });
+      if (date === '2026-01-05') return Response.json(sample('2026-01-10'));
+      if (date === '2026-01-06') return Response.json(sample(date, .01));
+    }
+    return Response.json(sample(date ?? '2026-01-10'));
+  });
+  const first = await updateDataset({ ...dailyOptions, directory });
+  assert.deepEqual(first.missing, ['2026-01-04', '2026-01-05', '2026-01-06']);
+  assert.deepEqual(first.recovered, ['2026-01-07', '2026-01-08', '2026-01-09']);
+  assert.equal(requests.length, 7);
+  const before = await contents(directory);
+  assert.doesNotMatch(before[3], /2026-01-0[2-6]/);
+  assert.ok(before[0].includes('2026-01-10'));
+  repaired = true;
+  const retry = await updateDataset({ ...dailyOptions, directory });
+  assert.deepEqual(retry.recovered, first.missing);
+  assert.deepEqual(retry.missing, []);
+  assert.deepEqual((await contents(directory)).slice(0, 3), before.slice(0, 3));
+});
+
+test('short transient failures retry with backoff but long provider backoffs wait for a later run', async t => {
+  const directory = await workspace(t);
+  const waits = [];
+  const options = { ...dailyOptions, directory, wait: async ms => waits.push(ms) };
+  const replies = [() => { throw new TypeError('offline'); },
+    () => new Response(null, { status: 429, headers: { 'Retry-After': '7' } }),
+    () => Response.json(sample()),
+    () => new Response(null, { status: 503, headers: { 'Retry-After': '900' } })];
+  t.mock.method(globalThis, 'fetch', async () => replies.shift()());
+  assert.equal((await updateDataset(options)).date, '2026-01-10');
+  const before = await contents(directory);
+  await assert.rejects(updateDataset(options), /HTTP 503/);
+  assert.deepEqual(waits, [2000, 7000]);
+  assert.deepEqual(await contents(directory), before);
+});
+
 test('damaged README or history fails the update before any file is replaced', async t => {
   for (const [path, value] of [['README.md', readme.replace('<!-- END:MODEL_TABLE -->', '')],
     [historyPath, header + '2026-01-10,"unterminated']]) {

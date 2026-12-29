@@ -10,6 +10,67 @@ const json = await readFile(new URL('latest-daily-min.json', dir), 'utf8');
 const csv = await readFile(new URL('history/daily-min-history.csv', dir), 'utf8');
 const ttl = 15 * 60_000;
 
+function followingDay() {
+  const data = JSON.parse(json);
+  data.snapshot_date = new Date(Date.parse(data.snapshot_date) + 86_400_000).toISOString().slice(0, 10);
+  for (const row of data.provider_min_rows) row.date = data.snapshot_date;
+  return data;
+}
+
+test('daily tools share a verified closed edition until GitHub catches up, including across UTC midnight', async () => {
+  const next = followingDay();
+  const midnight = Date.parse(next.snapshot_date) + 86_400_000;
+  let time = midnight - 10_000, polls = 0, published = false;
+  const store = createStore({ now: () => time, fetcher: async (url, options) => {
+    if (url === 'https://picksignals.ai/api/open-daily-summary.json') {
+      polls++;
+      assert.equal(options.redirect, 'error');
+      return Response.json(next);
+    }
+    return new Response(url.endsWith('.csv') ? csv : published ? JSON.stringify(next) : json);
+  } });
+  assert.equal((await store.snapshot()).origin, 'github');
+  assert.equal(polls, 0);
+  time = midnight;
+  const [prices, history] = await Promise.all([store.snapshot(), store.history()]);
+  assert.equal(polls, 1);
+  assert.equal(prices.origin, 'picksignals_daily');
+  assert.equal(history.origin, 'github_with_picksignals_daily');
+  assert.equal(prices.value.snapshot_date, next.snapshot_date);
+  assert.equal(history.value.snapshot_date, next.snapshot_date);
+  assert.equal(history.value.rows.filter(r => r.date === next.snapshot_date).length, next.provider_min_rows.length);
+  const gpu = next.gpu_summary[0].gpu;
+  const comparison = compareGpuProviders(prices.value, { gpu });
+  assert.equal(comparison.cheapest_usd_hr, getGpuPriceHistory(history.value, { gpu, days: 1 }).latest_usd_hr);
+  published = true;
+  time += ttl;
+  assert.equal((await store.snapshot()).origin, 'github');
+  assert.equal(polls, 1);
+});
+
+test('unavailable or unclosed upstream snapshots cannot advance or regress a verified daily price', async () => {
+  const next = followingDay();
+  let time = Date.parse(next.snapshot_date) + 86_400_000;
+  let daily;
+  const store = createStore({ now: () => time, fetcher: async url =>
+    url.startsWith('https://picksignals.ai/') ? daily() : new Response(json) });
+  const unclosed = followingDay();
+  unclosed.snapshot_date = new Date(time).toISOString().slice(0, 10);
+  for (const row of unclosed.provider_min_rows) row.date = unclosed.snapshot_date;
+  for (daily of [() => new Response(null, { status: 503 }), () => Response.json(unclosed),
+    () => Response.json({ ...next, provider_min_rows: [] })]) {
+    assert.equal((await store.snapshot()).value.snapshot_date, JSON.parse(json).snapshot_date);
+    time += 120_000;
+  }
+  daily = () => Response.json(next);
+  assert.equal((await store.snapshot()).origin, 'picksignals_daily');
+  time += ttl;
+  daily = () => { throw new Error('unavailable'); };
+  const previous = await store.snapshot();
+  assert.equal(previous.origin, 'last_known_good');
+  assert.equal(previous.value.snapshot_date, next.snapshot_date);
+});
+
 test('daily prices and comparisons accept tier medians and provider metadata without fallback', async () => {
   const date = '2026-12-26', gpu = 'H100';
   const payload = {
@@ -115,9 +176,7 @@ test('serves the last valid remote edition through an outage and recovers on the
   let time = 0;
   let online = true;
   let calls = 0;
-  const newer = JSON.parse(json);
-  newer.snapshot_date = new Date(Date.parse(newer.snapshot_date) + 86_400_000).toISOString().slice(0, 10);
-  for (const row of newer.provider_min_rows) row.date = newer.snapshot_date;
+  const newer = followingDay();
   const store = createStore({ now: () => time, fetcher: async () => {
     calls++;
     if (!online) throw new Error('offline');

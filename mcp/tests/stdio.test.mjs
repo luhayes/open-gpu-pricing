@@ -92,18 +92,20 @@ test('a real stdio client discovers four tools and keeps daily data separate whe
   assert.match((await call('get_gpu_price_history', { gpu: 'H100', days: 91 }, true)).error, /days/);
 });
 
-test('real stdio live call returns only the checked multi-GPU spot configuration', async t => {
+test('real stdio live call returns all providers for only the checked multi-GPU spot configuration', async t => {
   const entry = fileURLToPath(new URL('../dist/index.js', import.meta.url));
   const online = `globalThis.fetch = async (url, options) => {
     if (url.includes('gpu=h100&')) return new Response('private details', {status: 503, headers: {'Retry-After': '35'}});
     if (url !== "https://picksignals.ai/api/live-gpu-prices?gpu=rtx-4090&gpu_count=4&rental_type=spot" ||
+        options.headers["X-PickSignals-Providers"] !== "all" ||
         options.headers["X-PickSignals-Client"] !== "picksignals-mcp") throw new Error();
     const stamp = new Date().toISOString();
     return Response.json({ gpu: "rtx-4090", gpu_count: 4, vram_gb: 24, pricing_source: "live_api",
       rental_type: "spot", availability: "in_stock_at_last_check", as_of: stamp,
       expires_at: new Date(Date.now() + 60000).toISOString(),
-      quotes: [{ provider: "Spheron", variant: "rtx-4090", checked_at: stamp, fees_extra: false,
-        usd_per_gpu_hr: 0.5, instance_usd_hr: 2 }] });
+      quotes: ["Spheron", "Lium", "Vast.ai", "RunPod"].map((provider, i) => ({
+        provider, variant: "rtx-4090", checked_at: stamp, fees_extra: false,
+        usd_per_gpu_hr: 0.5 + i / 4, instance_usd_hr: 2 + i })) });
   };`;
   const client = new Client({ name: 'stdio-test', version: '1.0.0' });
   t.after(() => client.close());
@@ -114,6 +116,8 @@ test('real stdio live call returns only the checked multi-GPU spot configuration
   const result = await client.callTool({ name: 'get_live_gpu_prices',
     arguments: { gpu: 'RTX 4090', gpu_count: 4, rental_type: 'spot' } });
   assert.equal(result.isError, false);
+  assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
+  assert.deepEqual(result.structuredContent.quotes.map(q => q.provider), ['Spheron', 'Lium', 'Vast.ai', 'RunPod']);
   assert.equal(result.structuredContent.quotes[0].instance_usd_hr, 2);
   assert.equal(result.structuredContent.live_url, 'https://picksignals.ai/gpu/rtx-4090?utm_source=mcp');
   assert.equal(result.structuredContent.source, 'https://picksignals.ai');

@@ -23,7 +23,7 @@ function tool<S extends z.ZodObject>(
 }
 
 const tools = [
-  tool('get_live_gpu_prices', 'Check stock at the last 15-minute scan for one GPU configuration. Up to three distinct providers, with per-GPU and whole-instance USD/hour, fee flags and check times. No confirmed offers does not prove sold out.', liveInput, livePrices),
+  tool('get_live_gpu_prices', 'Compare the lowest confirmed rate from each matching provider for one GPU configuration, cheapest first. Includes per-GPU and whole-instance USD/hour, fee flags and check times. A missing provider does not imply sold out. See live_url for machines and full specs.', liveInput, livePrices),
   tool('get_gpu_prices', 'Find the lowest observed daily rate per matching GPU, optionally at a given provider. VRAM is reported for the winning configuration when known.', pricesInput, async args => {
     const snapshot = await store.snapshot();
     return { data_origin: snapshot.origin, ...getGpuPrices(snapshot.value, args) };

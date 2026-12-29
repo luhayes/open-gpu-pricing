@@ -96,7 +96,9 @@ Each estimate covers a **whole instance** at the indicated precision or memory t
 | [Latest CSV](data/latest-daily-min.csv) | One row per GPU and provider for the latest published UTC day. |
 | [Historical CSV](data/history/daily-min-history.csv) | All collected dates with columns `date,gpu,provider,min_usd_hr`. |
 
-GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily-summary.json) daily at 03:00 UTC. A successful update adds rows for a new date. A corrected price replaces the row with the same date, GPU and provider. An unavailable or invalid summary leaves the previous files in place.
+GitHub Actions checks the [public summary](https://picksignals.ai/api/open-daily-summary.json) for the previous UTC day at 00:37, 04:37, 10:37 and 16:37 UTC. GitHub can delay scheduled runs. Each attempt checks the snapshot date and only commits changed files. A corrected price replaces the row with the same date, GPU and provider. A stale or invalid latest edition leaves the previous files in place.
+
+The updater checks the last seven closed UTC days for gaps. It recovers missing provider prices from verified daily editions when available. If an archive is unavailable, the current edition can still publish. The workflow flags the gap and retries on its next run.
 
 **Historical coverage.** Older CSV rows contain only provider minima. We removed rates below the per-GPU price floors and left gaps where no qualifying price survived. The December 23, 2026 edition combines validated daily provider lows with medians, model estimates and an offer count from the archived 14:30 UTC sample. On December 24, coverage of medians and model estimates begins with the first collection after the upgrade.
 
@@ -112,7 +114,7 @@ npx -y picksignals-mcp
 
 The read-only server waits for MCP messages on standard input. Press Ctrl+C to stop a manual run. If you configure a client below, it starts the server for you.
 
-Ask “Which providers had two H100s on demand at the last check?” for up to three live quotes with check times and full instance prices. The three daily tools let you filter by GPU memory, compare providers and track historical lows.
+Ask “Which providers had two H100s on demand at the last check?” to compare the lowest confirmed rate from each matching provider. Each quote includes its check time and full instance price. Open the returned PickSignals link for individual machines and detailed specs. The three daily tools let you filter by GPU memory, compare providers and track historical lows.
 
 ### Codex
 
@@ -168,7 +170,7 @@ curl -fL --retry 2 \
   -o daily-min-history.csv
 ```
 
-To run the updater locally, use Node.js 22 or later. Run `npm test` to check the updater and `npm run update` to fetch the latest edition. Both commands use only Node.js built-ins. Set `SUMMARY_URL` to test against another endpoint serving the same public schema.
+To run the updater locally, use Node.js 22 or later. Run `npm test` to check the updater and `npm run update -- --daily` to run the scheduled date checks and gap recovery. To replay one historical correction, set `SUMMARY_URL` to a verified edition and run `npm run update` without the flag. Both commands use only Node.js built-ins.
 
 ## Citation & license
 

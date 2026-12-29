@@ -30,7 +30,9 @@ for (const offline of [false, true]) {
       assert.equal(result.isError, offline && name === 'get_live_gpu_prices', name + ': ' + data?.error);
       assert.equal(data.source, 'https://picksignals.ai');
       if (name !== 'get_live_gpu_prices') {
-        assert.equal(data.data_origin, offline ? 'bundled' : 'github');
+        const bridge = name === 'get_gpu_price_history' ? 'github_with_picksignals_daily' : 'picksignals_daily';
+        if (offline) assert.equal(data.data_origin, 'bundled');
+        else assert.ok(['github', bridge].includes(data.data_origin));
         assert.match(data.snapshot_date, /^\d{4}-\d{2}-\d{2}$/);
       }
       return data;

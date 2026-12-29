@@ -10,6 +10,20 @@ const quote = { variant: 'h100-sxm5', provider: 'Vast.ai', fees_extra: false,
 const result = { gpu: 'h100', gpu_count: 1, vram_gb: 80, rental_type: 'on_demand',
   pricing_source: 'live_api', as_of: iso(0), expires_at: iso(45 * 60000),
   availability: 'in_stock_at_last_check', quotes: [quote] };
+const quotes = ['Vast.ai', 'Lium', 'Clore.ai', 'RunPod', 'Spheron', 'Novita', 'Thunder Compute', 'Verda', 'Shadeform']
+  .map((provider, i) => ({ ...quote, provider, usd_per_gpu_hr: 2 + i / 4, instance_usd_hr: 2 + i / 4 }));
+
+test('live tool requests all matching providers and retains their minima beyond the first three', async () => {
+  const read = createLiveStore({ now: () => start, fetcher: async (url, init) => {
+    assert.equal(init.headers['X-PickSignals-Providers'], 'all');
+    assert.equal(init.headers['X-PickSignals-Client'], 'picksignals-mcp');
+    return Response.json({ ...result, quotes });
+  } });
+  const data = await read(args);
+  assert.deepEqual(data.quotes, quotes);
+  assert.equal(data.quotes[3].provider, 'RunPod');
+  assert.equal(data.live_url, 'https://picksignals.ai/gpu/h100?utm_source=mcp');
+});
 
 test('live tool reports the same four-decimal half-up rates as the GPU page', async () => {
   const entry = { ...quote, variant: 'rtx-4090', usd_per_gpu_hr: .18125, instance_usd_hr: .725 };
@@ -117,7 +131,10 @@ test('a concurrent 429 respects Retry-After and does not relabel other pending e
 test('stale, malformed, excessive, mismatched and private data are never forwarded', async () => {
   for (const change of [{ gpu: 'b200' }, { vram_gb: 94 }, { rental_type: 'spot' }, { gpu_count: 8 },
     { expires_at: iso(0) }, { as_of: iso(61000) }, { pricing_source: 'published_rate' },
-    { quotes: [] }, { quotes: [quote, quote] }, { quotes: Array(4).fill(quote) },
+    { quotes: [] }, { quotes: [quote, quote] }, { quotes: [...quotes, quote] },
+    { quotes: [...quotes.slice(0, 3), quote] },
+    { quotes: [...quotes.slice(0, 3), { ...quotes[3], provider: 'Unknown cloud' }] },
+    { quotes: [...quotes.slice(0, 3), { ...quotes[3], machine_id: 'hidden' }] },
     { quotes: [{ ...quote, checked_at: iso(-2700000) }] }, { quotes: [{ ...quote, instance_usd_hr: 8 }] },
     { quotes: [{ ...quote, seller_id: 'hidden' }] }, { raw: [] }]) {
     const read = createLiveStore({ now: () => start, fetcher: async () => Response.json({ ...result, ...change }) });

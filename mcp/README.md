@@ -115,7 +115,9 @@ Set the start command to `node` with one argument, `mcp/dist/index.js` (JSON for
 | `compare_gpu_providers` | `{"gpu":"h100","providers":["vast-ai","runpod"]}` | Each selected provider’s rate and its dollar and percentage premium over the cheapest observed rate across all providers. Omit `providers` to include all tracked providers. A `null` rate means no quote was recorded. |
 | `get_gpu_price_history` | `{"gpu":"a100","days":30}` | One minimum per observed UTC day, plus the period minimum, maximum, latest price and percentage change. The window ends on the latest date in the archive and defaults to 14 calendar days (maximum 90). |
 
-Live queries accept one of RTX 3090, RTX 4090, RTX 5090, L40S, A100 80GB, H100 80GB, H200 or B200. Choose 1, 2, 4 or 8 GPUs per instance (default 1) and either `on_demand` (default) or `spot`. Results show up to three distinct providers. Check `variant` before comparing PCIe and SXM machines.
+Live queries accept one of RTX 3090, RTX 4090, RTX 5090, L40S, A100 80GB, H100 80GB, H200 or B200. Choose 1, 2, 4 or 8 GPUs per instance (default 1) and either `on_demand` (default) or `spot`. Check `variant` before comparing PCIe and SXM machines.
+
+From v0.3.0, `get_live_gpu_prices` returns one lowest observed price per provider with confirmed stock for that configuration, cheapest first. A missing provider may have no recent confirmed quote. A reseller and a direct provider can list the same hardware, so provider counts do not measure inventory. Follow `live_url` on PickSignals.ai for machine listings, full configurations and rental links.
 
 All four tools report USD rates to at most four decimal places. Halfway values round up. A UTC daily low can be cheaper than the latest available offer. For a multi-GPU rental, use the quoted instance price for budgeting because the per-GPU rate is rounded independently.
 
@@ -131,7 +133,9 @@ Live results are cached for at most 60 seconds per client and at the edge, subje
 
 For a live query failure, check `error_code` and `http_status` when present. Wait for `retry_after_seconds` before retrying HTTP 429 or 503 (normally 60 seconds). For `network_error` or `timeout`, check HTTPS access to `picksignals.ai` from the machine running the MCP server. The tool withholds expired or invalid responses. A successful `no_confirmed_offers` result needs no retry.
 
-The server reads the [published daily JSON](https://raw.githubusercontent.com/luhayes/open-gpu-pricing/main/data/latest-daily-min.json) for prices and comparisons, and the [historical CSV](https://raw.githubusercontent.com/luhayes/open-gpu-pricing/main/data/history/daily-min-history.csv) for history. Each file is fetched on demand, validated and cached in memory for 15 minutes. The network timeout is five seconds.
+The server reads the [published daily JSON](https://raw.githubusercontent.com/luhayes/open-gpu-pricing/main/data/latest-daily-min.json) for prices and comparisons, and the [historical CSV](https://raw.githubusercontent.com/luhayes/open-gpu-pricing/main/data/history/daily-min-history.csv) for history. Each file is fetched on demand and cached for up to 15 minutes or until UTC midnight. Each request times out after five seconds.
+
+If a valid GitHub file is behind, the server checks the [PickSignals daily summary](https://picksignals.ai/api/open-daily-summary.json) for the previous UTC day. A verified edition supplies prices and comparisons (`picksignals_daily`) or extends the downloaded history in memory (`github_with_picksignals_daily`). Other gaps remain empty. While the edition is overdue, the server retries on demand after two minutes.
 
 `data_origin` is `github` after a successful read. If GitHub is unavailable, the server uses the package copy (`bundled`) or a newer validated download still in memory (`last_known_good`). Use the returned `snapshot_date` when citing a rate. A local build takes its bundled files from the checkout’s `data/` directory.
 
